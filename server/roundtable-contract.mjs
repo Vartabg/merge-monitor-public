@@ -37,6 +37,10 @@ export function roundtableSchemas({ object, text, id, uuid, list, ref }) {
     RoundtableChoose: object({ ...key, ...selection }),
     RoundtableAccept: object({ ...actor, revision }),
     RoundtableFeedback: object({ agent: id, ...feedback, at: text(40, 1) }),
+    AutomaticAcceptance: object({
+      accept: { type: "boolean", const: true },
+      proposal: requiredText(1600),
+    }),
     Roundtable: object(
       {
         roundId: uuid,
@@ -51,7 +55,22 @@ export function roundtableSchemas({ object, text, id, uuid, list, ref }) {
         revision,
         lead: id,
       },
-      { choice: object(selection), acceptedAt: text(40, 1) },
+      {
+        choice: object(selection),
+        acceptedAt: text(40, 1),
+        proposal: requiredText(1600),
+        automatic: list(
+          object({
+            agent: id,
+            model: text(100, 1),
+            status: {
+              type: "string",
+              enum: ["queued", "running", "held", "failed", "replied", "cancelled"],
+            },
+          }),
+          99,
+        ),
+      },
     ),
   };
 }

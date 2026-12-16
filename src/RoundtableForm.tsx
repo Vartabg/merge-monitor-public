@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { reviewerName } from "./boardHelpers";
 import type { Member } from "./boardHelpers";
 
 export type Actions = {
@@ -6,17 +7,27 @@ export type Actions = {
   act: (command: string, fields: object) => Promise<boolean>;
 };
 
+export type Audience = {
+  automatic?: string[];
+  aliases?: string[];
+  models?: { agent: string; model: string }[];
+};
+
 export function RoundtableForm({
   members,
+  automatic = [],
+  aliases = [],
+  models = [],
   stale,
   disabled,
   act,
   close,
-}: Actions & {
-  members: Member[];
-  stale: Set<string>;
-  close: () => void;
-}) {
+}: Actions &
+  Audience & {
+    members: Member[];
+    stale: Set<string>;
+    close: () => void;
+  }) {
   const first = useRef<HTMLInputElement>(null);
   const id = useRef(crypto.randomUUID());
   const eligible = members.filter(
@@ -27,10 +38,14 @@ export function RoundtableForm({
       m.scope !==
         "Dispatcher only: opens chats, posts claim-deadline escalations. Never edits project files.",
   );
-  const [names, setNames] = useState(() =>
-    eligible.filter((m) => !stale.has(m.agent) && m.state !== "blocked").map((m) => m.agent),
-  );
-  const reviewers = names.filter((name) => eligible.some((m) => m.agent === name));
+  const [names, setNames] = useState(() => [
+    ...automatic,
+    ...eligible
+      .filter((m) => !stale.has(m.agent) && m.state !== "blocked" && !aliases.includes(m.agent))
+      .map((m) => m.agent),
+  ]);
+  const candidates = [...automatic.map((agent) => ({ agent, state: "automatic" })), ...eligible];
+  const reviewers = names.filter((name) => candidates.some((m) => m.agent === name));
   const [question, setQuestion] = useState("");
   const [plan, setPlan] = useState("");
   useEffect(() => {
@@ -83,10 +98,16 @@ export function RoundtableForm({
       </label>
       <fieldset>
         <legend>Who should weigh in?</legend>
-        {!eligible.length && (
+        {automatic.length > 0 && (
+          <p className="board-byline">
+            Automatic reviewers reply here without an open chat. Sending this question and
+            plan to their providers may use account quota.
+          </p>
+        )}
+        {!candidates.length && (
           <p>Have another agent check in to this project to receive a review request.</p>
         )}
-        {eligible.map((m) => (
+        {candidates.map((m) => (
           <label className="board-check" key={m.agent}>
             <input
               type="checkbox"
@@ -97,14 +118,24 @@ export function RoundtableForm({
                 )
               }
             />
-            {m.agent}
+            <span>
+              {reviewerName(m.agent)}
+              {m.state === "automatic" ? (
+                <>
+                  {" · Automatic"}
+                  <span className="board-byline rt-model">
+                    {models.find((entry) => entry.agent === m.agent)?.model}
+                  </span>
+                </>
+              ) : aliases.includes(m.agent) ? " (chat)" : ""}
+            </span>
             {stale.has(m.agent) ? " (stale)" : m.state === "blocked" ? " (blocked)" : ""}
           </label>
         ))}
       </fieldset>
       <p className="board-byline">
-        The project can read the plan and replies. Leave out private chat history and
-        credentials. Only agents configured for automatic opening can start a new chat.
+        The project can read the plan and replies. Leave out private chat history and credentials.
+        Selecting a reviewer to lead also shares the replies and next step.
       </p>
       <div className="board-actions">
         <button

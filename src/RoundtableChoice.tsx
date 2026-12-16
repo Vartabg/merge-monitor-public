@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { reviewerName } from "./boardHelpers";
 import type { components } from "./api.generated";
 import type { Actions } from "./RoundtableForm";
 
@@ -75,7 +76,7 @@ export function RoundtableChoice({
       </p>
       <div className="board-actions">
         <button className="button" disabled={disabled || changed || !nextStep.trim()}>
-          {keeping ? "Save next step" : "Offer lead to " + draft.lead}
+          {keeping ? "Save next step" : "Offer lead to " + reviewerName(draft.lead)}
         </button>
         <button type="button" className="button secondary" disabled={disabled} onClick={close}>
           Cancel

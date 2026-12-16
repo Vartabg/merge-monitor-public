@@ -3966,6 +3966,12 @@ export interface components {
             pendingIds: string[];
             staleAfterHours: number;
             staleAgents: string[];
+            automaticReviewers?: string[];
+            automaticModels?: {
+                agent: string;
+                model: string;
+            }[];
+            interactiveAliases?: string[];
         };
         RoundtableInbox: {
             project: string;
@@ -4018,6 +4024,11 @@ export interface components {
             recommendation: string;
             at: string;
         };
+        AutomaticAcceptance: {
+            /** @constant */
+            accept: true;
+            proposal: string;
+        };
         Roundtable: {
             roundId: string;
             openedBy: string;
@@ -4039,6 +4050,13 @@ export interface components {
                 nextStep: string;
             };
             acceptedAt?: string;
+            proposal?: string;
+            automatic?: {
+                agent: string;
+                model: string;
+                /** @enum {string} */
+                status: "queued" | "running" | "held" | "failed" | "replied" | "cancelled";
+            }[];
         };
         TaskContext: {
             repoId: string;

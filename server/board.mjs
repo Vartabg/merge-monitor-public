@@ -1,3 +1,5 @@
+import { reservedReviewer, reviewAudience } from "../scripts/review-config.mjs";
+import { pendingReviews, transition } from "./review-invitations.mjs";
 import { privateStateFile } from "./private-state-file.mjs";
 import { randomUUID } from "node:crypto";
 import Ajv from "ajv/dist/2020.js";
@@ -71,7 +73,7 @@ export function staleAgents(room, asOf, hours) {
 }
 export async function createBoardStore(
   path,
-  { now = () => new Date().toISOString(), staleAfterHours = 72 } = {},
+  { now = () => new Date().toISOString(), staleAfterHours = 72, dispatch } = {},
 ) {
   if (!(staleAfterHours > 0)) fail("The stale threshold must be positive.");
   const file = await privateStateFile(path);
@@ -91,6 +93,7 @@ export async function createBoardStore(
     // Messages saved before attention existed keep it absent, so readers can tell them apart.
     return structuredClone({
       room,
+      ...reviewAudience(dispatch, project, agent),
       asOf,
       unreadIds: agent
         ? room.messages
@@ -113,6 +116,7 @@ export async function createBoardStore(
   async function change(command, value, options = {}) {
     if (!requests[command]) fail("Unknown board action.", 404);
     validate(requests[command], value);
+    if (reservedReviewer(value.agent)) fail("Automatic reviewer names are reserved.", 403);
     const next = structuredClone(state);
     let room = next.rooms.find((r) => r.project === value.project);
     if (!room) {
@@ -187,7 +191,7 @@ export async function createBoardStore(
       });
     }
     if (Object.hasOwn(roundtableCommands, command))
-      changeRoundtable(room, command, value, at, before.staleAgents);
+      changeRoundtable(room, command, value, at, before.staleAgents, before);
     if (command === "post") {
       if (!value.text.trim()) fail("Write a message.");
       if (
@@ -291,20 +295,36 @@ export async function createBoardStore(
         });
     }
     checkRoundtableCapacity(room);
-    validate("BoardState", next);
-    await file.save(next);
-    state = next;
+    await persist(next);
     const result = view(value.project, value.agent);
     if (command === "read" || command === "check-in")
       result.unreadIds = before.unreadIds;
     return result;
   }
+  async function persist(next) {
+    validate("BoardState", next);
+    await file.save(next);
+    state = next;
+  }
+  function enqueue(operation) {
+    const result = tail.then(operation);
+    tail = result.catch(() => {});
+    return result;
+  }
   return {
     view,
+    idle: () => tail,
+    pendingReviews: () => pendingReviews(state),
+    advanceReview(job, status, result) {
+      return enqueue(async () => {
+        const next = structuredClone(state);
+        if (!transition(next, job, status, result, now, validate)) return false;
+        await persist(next);
+        return true;
+      });
+    },
     command(command, input, options) {
-      const result = tail.then(() => change(command, input, options));
-      tail = result.catch(() => {});
-      return result;
+      return enqueue(() => change(command, input, options));
     },
   };
 }

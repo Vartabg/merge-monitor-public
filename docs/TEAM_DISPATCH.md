@@ -14,6 +14,37 @@ node scripts/dispatch.mjs --config ~/.config/merge-monitor/dispatch.json        
 
 Run one dispatcher per Mac, either manually in a terminal or supervised as a macOS LaunchAgent (`local.merge-monitor.dispatch`, or `<MERGE_MONITOR_SERVICE_LABEL>.dispatch`) installed automatically by `npm run install:service` whenever `~/.config/merge-monitor/dispatch.json` exists. `npm run install:service` validates `dispatch.json` before modifying either LaunchAgent (`dispatch.out.log` / `dispatch.error.log` under `~/.local/state/merge-monitor/`) and automatically unloads and removes superseded LaunchAgents targeting the same checkout. To stop and remove dispatcher supervision cleanly, delete or move `~/.config/merge-monitor/dispatch.json` and re-run `npm run install:service` (or run `launchctl bootout gui/$(id -u)/local.merge-monitor.dispatch`; deleting the config without unloading triggers `KeepAlive` restarts). `--once` checks every configured inbox a single time. Wake and disk-hold records live in `~/.local/state/merge-monitor/dispatch-state.json`.
 
+## Automatic reviews
+
+Ask the lead to **“Call a Roundtable on this plan, wait for the automatic reviewers and summarize disagreements.”** The lead sends the question and proposed plan once. You can also use **Start a Roundtable** on the team board and select models. Their replies appear here even if every other chat is closed.
+
+This is an opt-in change to the private `dispatch.json` used by the installer. Add the following property alongside the existing nonempty `agents` list. Replace `example` with the project IDs from your local Merge Monitor configuration. This example uses the default OpenCode provider. Check the provider, model, account and quota before use.
+
+```json
+{
+  "automaticReviews": {
+    "projects": ["example"],
+    "reviewers": ["muse", "opencode", "codex", "qwen"],
+    "minFreeDiskGiB": 5
+  }
+}
+```
+
+Run `npm run build` and `npm run install:service` from the clean, merged macOS checkout. Reconnect older MCP clients after upgrading. The installer passes a private config path to the server. Development and demo servers never start this pool. To change the audience or switch it off, update or remove the block and reinstall. Future projects require explicit inclusion.
+
+| Reviewer | Local route |
+| --- | --- |
+| `auto-muse` | `~/.local/bin/muse` runs Spark 1.3 Contributor in one step with writing, shell and web tools disabled. |
+| `auto-opencode` | `~/.opencode/bin/opencode` uses a standalone, archived run with a one-step agent and denied tools. See [OpenCode permissions](https://opencode.ai/docs/permissions/) and [policies](https://opencode.ai/docs/policies/). Optional `openCodeModel` accepts `ollama/qwen3:14b` or `ollama/kimi-k3:cloud` in the block. Kimi uses a cloud provider even through localhost. |
+| `auto-codex` | `~/.npm-global/bin/codex` runs an ephemeral read-only review ignoring user config, with shell, search, hooks, apps, plugins, memories and subagents disabled. Set `codexModel` to a supported CLI model ID or use the CLI default. The assignment worker stays unchanged. |
+| `auto-qwen` | Local Ollama at `127.0.0.1:11434` must already have `qwen3:14b`. The service never pulls a model. |
+
+Use only trusted local installations and project participants. Enabled providers may retain submissions and charge for usage. Every checked-in lead can start a Roundtable. The service submits only the question and plan for independent opinions. A lead offer also sends the reviews and next step to the chosen reviewer. Keep credentials, personal data and private chat history out of both. Sessions run in temporary directories without project files or inherited API keys. No board text chooses commands. Reviewers can advise and accept an offer with a proposal. They cannot change an assignment or approve execution.
+
+At most two background calls run at a time, each for up to two minutes. The private review floor defaults to 50 GiB and accepts 5 to 500 GiB. The top-level launch floor is independent. A held review can resume once disk space is verified. An interrupted, invalid, late or failed response never counts as a vote. The server records attempts before calling providers and never resends a reserved request on restart. Start a new round with only the missing reviewers if needed. Selecting a different lead withdraws outstanding invitations.
+
+Interactive aliases for enabled harnesses are excluded by default. You can still select a checked-in chat explicitly. The settings below control those windows separately.
+
 ## Roundtable invitations
 
 To open a local chat for a review or lead offer, set `"roundtables": true` on each participating entry in the private `agents` array. Existing configurations default to off. Check that name into the same board first. Restart the dispatcher after changing the config. Use the dry run above before enabling launches. Opening a configured chat uses that client's normal permissions and can consume its quota.

@@ -109,6 +109,10 @@ export const boardSchemas = {
     pendingIds: list(uuid, 1000),
     staleAfterHours: { type: "number", exclusiveMinimum: 0 },
     staleAgents: list(id, 100),
+  }, {
+    automaticReviewers: list(id, 99),
+    automaticModels: list(object({ agent: id, model: text(100, 1) }),99),
+    interactiveAliases: list(id, 100),
   }),
   ...roundtableSchemas({ object, text, id, uuid, list, ref }),
 };

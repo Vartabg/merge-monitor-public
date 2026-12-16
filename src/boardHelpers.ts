@@ -12,7 +12,14 @@ export const labels: Record<Message["kind"], string> = {
   handoff: "Ready for the next agent",
 };
 
-export const person = (agent: string) => (agent === "human" ? "You" : agent);
+const automaticNames = new Map([
+  ["auto-muse", "Muse"],
+  ["auto-opencode", "OpenCode"],
+  ["auto-codex", "Codex"],
+  ["auto-qwen", "Qwen"],
+]);
+export const reviewerName = (agent: string) => automaticNames.get(agent) ?? agent;
+export const person = (agent: string) => (agent === "human" ? "You" : reviewerName(agent));
 
 export const requestKinds: Message["kind"][] = [
   "question",

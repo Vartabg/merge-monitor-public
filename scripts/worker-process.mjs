@@ -2,7 +2,7 @@ import { spawn } from 'node:child_process';
 
 // Signals target only the group created by this invocation, never escaped groups.
 export async function runOwnedChild(spec, { prompt = '', deadline, renew, signal,
-  heartbeatMs = 5000, leaseUntil = Infinity } = {}) {
+  heartbeatMs = 5000, leaseUntil = Infinity, onStdout } = {}) {
   const startedAt = new Date().toISOString(), heartbeatAbort = new AbortController();
   let child, reason = 'exited', exitCode = null, exitSignal = null, finished = false;
   let stdoutBytes = 0, stderrBytes = 0, renewing = false, directChildReaped = false;
@@ -50,7 +50,7 @@ export async function runOwnedChild(spec, { prompt = '', deadline, renew, signal
   await new Promise(resolve => {
     complete = resolve;
     try {
-      child = spawn(spec.file, spec.args, { cwd: spec.cwd, shell: false, detached: true,
+      child = spawn(spec.file, spec.args, { cwd: spec.cwd, env: spec.env, shell: false, detached: true,
         stdio: ['pipe', 'pipe', 'pipe'] });
     } catch { reason = 'spawn-failed'; settle(); return; }
     signal?.addEventListener('abort', abort, { once: true });
@@ -59,6 +59,7 @@ export async function runOwnedChild(spec, { prompt = '', deadline, renew, signal
     child.stdout.on('data', chunk => {
       stdoutBytes += chunk.byteLength;
       if (stdoutBytes > 128 * 1024) stop('output-limit');
+      else onStdout?.(chunk);
     });
     child.stderr.on('data', chunk => {
       stderrBytes += chunk.byteLength;

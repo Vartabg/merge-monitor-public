@@ -1,8 +1,9 @@
 import { useRef, useState } from "react";
-import { formatDate, person } from "./boardHelpers";
+import { formatDate, person, reviewerName } from "./boardHelpers";
 import type { Report } from "./boardHelpers";
 import { RoundtableForm } from "./RoundtableForm";
-import type { Actions } from "./RoundtableForm";
+import type { Actions, Audience } from "./RoundtableForm";
+import { AutomaticProgress } from "./AutomaticProgress";
 import { RoundtableChoice } from "./RoundtableChoice";
 import type { Draft, Round } from "./RoundtableChoice";
 import "./styles/roundtable.css";
@@ -19,6 +20,8 @@ function Review({
   const trigger = useRef<HTMLButtonElement>(null);
   const heading = useRef<HTMLElement>(null);
   const missing = r.reviewers.filter((name) => !r.reviews.some((x) => x.agent === name));
+  const waiting = missing.filter((name) => !r.automatic?.some((s) => s.agent === name));
+  const failed = r.automatic?.some((s) => s.agent === r.choice?.lead && s.status === "failed");
   const open = r.phase === "open";
   const closed = r.phase === "closed";
   function choose(button: HTMLButtonElement, lead: string, nextStep: string) {
@@ -35,7 +38,9 @@ function Review({
             ? "Closed"
             : open
               ? r.reviews.length + " of " + r.reviewers.length + " replies"
-              : "Handoff pending"}
+              : failed
+                ? "Handoff unanswered"
+                : "Handoff pending"}
         </span>
       </summary>
       <div className="rt-body">
@@ -44,26 +49,32 @@ function Review({
         </p>
         <p className="rt-plan">{r.plan}</p>
         <div role="status" className="rt-progress">
-          {missing.length > 0 && (
+          <AutomaticProgress round={r} />
+          {(open ? waiting : missing).length > 0 && (
             <p>
               {open ? "Waiting for " : "No reply from "}
-              {missing.join(", ")}
+              {(open ? waiting : missing).map(reviewerName).join(", ")}
             </p>
           )}
           {open && !missing.length && <p>All reviewers have responded.</p>}
           {r.phase === "offered" && (
             <p>
-              Waiting for {r.choice?.lead} to accept.{" "}
+              {!failed && <>Waiting for {reviewerName(r.choice?.lead || "")} to accept. </>}
               {r.openedBy === "human" ? "You still lead." : r.openedBy + " still leads."}
             </p>
           )}
           {closed && (
             <p>
               {r.acceptedAt
-                ? r.lead + " accepted the lead."
+                ? reviewerName(r.lead) + " accepted the lead."
                 : r.lead === "human"
                   ? "You kept the lead."
                   : r.lead + " kept the lead."}
+            </p>
+          )}
+          {r.proposal && (
+            <p className="rt-plan">
+              <strong>{reviewerName(r.lead)} proposes</strong> · {r.proposal}
             </p>
           )}
           {r.choice && (
@@ -76,24 +87,27 @@ function Review({
           {r.reviews.map((review) => (
             <li key={review.agent}>
               <div>
-                <strong>{review.agent}</strong>
+                <strong>{reviewerName(review.agent)}</strong>
                 <span className={"rt-verdict rt-" + review.verdict}>
                   {verdicts[review.verdict]}
                 </span>
+                {r.automatic?.find((s) => s.agent === review.agent) && (
+                  <div className="board-byline">
+                    {r.automatic.find((s) => s.agent === review.agent)?.model}
+                  </div>
+                )}
               </div>
               <div>
                 <p className="rt-recommendation">{review.recommendation}</p>
                 <p className="rt-reason">{review.rationale}</p>
-                {!closed && r.choice?.lead !== review.agent && (
+                {!closed && (failed || r.choice?.lead !== review.agent) && (
                   <button
                     className="rt-pick"
                     type="button"
                     disabled={disabled}
-                    onClick={(e) =>
-                      choose(e.currentTarget, review.agent, review.recommendation)
-                    }
+                    onClick={(e) => choose(e.currentTarget, review.agent, review.recommendation)}
                   >
-                    Continue with {review.agent}
+                    Continue with {reviewerName(review.agent)}
                   </button>
                 )}
               </div>
@@ -130,10 +144,13 @@ function Review({
 
 export function Roundtable({
   room,
+  automatic,
+  models,
+  aliases,
   stale,
   disabled,
   act,
-}: Actions & { room: Report["room"]; stale: Set<string> }) {
+}: Actions & Audience & { room: Report["room"]; stale: Set<string> }) {
   const [composing, setComposing] = useState(false);
   const trigger = useRef<HTMLButtonElement>(null);
   const rounds = [...(room.roundtables || [])].reverse();
@@ -164,6 +181,9 @@ export function Roundtable({
       {composing && (
         <RoundtableForm
           members={room.members}
+          automatic={automatic}
+          aliases={aliases}
+          models={models}
           stale={stale}
           act={act}
           disabled={disabled}

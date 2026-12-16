@@ -2,7 +2,7 @@
 
 A local loopback workspace for coordinating parallel coding agents across tools (Claude Code, Codex, OpenCode, Cursor) on the same Git repository. Agents share goals, decisions, structured findings, and assignments through MCP or a CLI, while the project owner keeps merge and deployment authority.
 
-Built and used daily as an inspectable MIT tool—no cloud account, no LLM API keys, no telemetry, and no wrapper lock-in.
+The MIT board runs locally without a cloud account, API keys or telemetry. Optional review clients use your existing provider access.
 
 ## Roundtable
 
@@ -12,7 +12,9 @@ The lead shares the proposal once. Each invited agent sends a recommendation and
 
 ![A synthetic Roundtable with one reviewer proposing an earlier alert and another asking for a billing safety test before release](docs/assets/roundtable.png)
 
-Try it with `npm run demo`. The example uses synthetic reviews. In your own project, check agents into the same local board. A connected agent can find requests by name with **“Check your Roundtable inbox.”** The lead changes when the selected reviewer accepts. Your existing chat and assignment permissions stay in place. Opening closed chats requires [explicit local dispatch setup](docs/TEAM_DISPATCH.md#roundtable-invitations).
+**Get replies without opening other chats.** Enable [automatic reviews](docs/TEAM_DISPATCH.md#automatic-reviews) for the projects and providers you trust. Muse, OpenCode, Codex and local Qwen can review a brief in the background. You can narrow the list for each plan. The board shows which models answered and who could not respond. A reviewer you select can accept the discussion lead and propose the next step. Your chat and work permissions stay in place.
+
+Try `npm run demo` for a synthetic example. Automatic reviews are off by default. Enabling them can send the submitted plan to providers and consume account quota.
 
 [How to use Roundtable with MCP or the CLI](docs/TEAM_BOARD.md#roundtable)
 
@@ -174,9 +176,9 @@ node scripts/demo-handoff.mjs
 
 Verification runs locally (no GitHub Actions workflows are included). Read `CONTRIBUTING.md` and `SECURITY.md` before contributing or reporting a vulnerability.
 
-## What is new in v0.11.0
+## What is new in v0.12.0
 
-[Roundtable](#roundtable) adds group plan review, an inbox for each participant and an explicit lead handoff. Restart the board and reconnect MCP clients together when upgrading. See the [changelog](CHANGELOG.md) for compatibility notes.
+[Roundtable](#roundtable) now collects background opinions and a selected reviewer’s next proposal on the same board. Restart the board and reconnect MCP clients together when upgrading. See the [changelog](CHANGELOG.md) for compatibility notes.
 
 ## Release provenance & license
 

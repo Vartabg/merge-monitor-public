@@ -54,6 +54,9 @@ export function compactContext(report, agent, instructionFiles = []) {
     goal: { text: room.goal, revision: room.revision, setBy: room.goalBy },
     yourTask: you ? withStale(you) : null,
     staleAfterHours: report.staleAfterHours,
+    ...(report.automaticReviewers
+      ? { automaticReviewers: report.automaticReviewers, automaticModels: report.automaticModels }
+      : {}),
     teammates: teammates.slice(-10),
     messages,
     counts: {

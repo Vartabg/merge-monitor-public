@@ -1,3 +1,4 @@
+import { reservedReviewer, reviewConfig } from "./review-config.mjs";
 import { dispatchRoundtables } from "./roundtable-dispatch.mjs";
 import { execFile } from "node:child_process";
 import { createHash } from "node:crypto";
@@ -123,7 +124,7 @@ export function validateConfig(value) {
     if (!agent || typeof agent !== "object") throw new Error("Each dispatch agent must be an object.");
     for (const key of ["boardAgent", "project", "harness", "cwd"])
       if (typeof agent[key] !== "string" || !agent[key]) throw new Error(`Dispatch agent needs a non-empty ${key}.`);
-    if (!NAME.test(agent.boardAgent) || !NAME.test(agent.project)) throw new Error("Dispatch names are invalid.");
+    if (reservedReviewer(agent.boardAgent) || !NAME.test(agent.boardAgent) || !NAME.test(agent.project)) throw new Error("Dispatch names are invalid.");
     if (agent.roundtables !== undefined && typeof agent.roundtables !== "boolean")
       throw new Error("Use true or false for roundtables.");
     if (!HARNESSES.includes(agent.harness)) throw new Error(`Unknown harness: ${agent.harness}`);
@@ -150,8 +151,8 @@ export function validateConfig(value) {
   if (!Number.isSafeInteger(minFreeDiskGiB) || minFreeDiskGiB < 1 || minFreeDiskGiB > 500)
     throw new Error("minFreeDiskGiB must be between 1 and 500.");
   const dispatcherAgent = value.dispatcherAgent ?? "board-dispatcher";
-  if (!NAME.test(dispatcherAgent)) throw new Error("dispatcherAgent is invalid.");
-  return { agents: value.agents, intervalSeconds, claimDeadlineSeconds, maxWakesPerCycle, minFreeDiskGiB, dispatcherAgent };
+  if (reservedReviewer(dispatcherAgent) || !NAME.test(dispatcherAgent)) throw new Error("dispatcherAgent is invalid.");
+  return { ...reviewConfig(value.automaticReviews), agents: value.agents, intervalSeconds, claimDeadlineSeconds, maxWakesPerCycle, minFreeDiskGiB, dispatcherAgent };
 }
 
 function toNonNegativeBigInt(value) {

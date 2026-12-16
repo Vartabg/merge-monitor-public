@@ -431,6 +431,7 @@ export async function runInstallService() {
   const pathEnv = `${homedir()}/.local/bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin`;
   const uid = process.getuid();
   const serverXml = renderServerPlist({
+    reviewConfigPath: dispatchConfig?.automaticReviews ? dispatchConfigPath : undefined,
     label: serverLabel,
     nodePath: process.execPath,
     root,
