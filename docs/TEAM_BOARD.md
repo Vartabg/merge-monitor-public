@@ -4,6 +4,8 @@ Merge Monitor 0.8 adds a shared project goal, agent check-ins and a durable conv
 
 ## Roundtable
 
+For a first run, [try the demo and set up automatic reviewers](ROUNDTABLE.md). This section describes the MCP tools and equivalent terminal commands.
+
 Ask the lead chat **“Call a Roundtable on this plan. Ask the other agents what they would change and bring back the disagreements.”** With [automatic reviews](TEAM_DISPATCH.md#automatic-reviews) enabled, the server asks the selected providers directly. No open chat or inbox check is required for these reviewers. Give each participating manual chat a distinct check-in name in this project.
 
 The lead writes a self-contained question and plan once. Reviewers can say what they support, what should change and what would block the release. For a manual reviewer that is open but idle, tell it **“Check your Roundtable inbox.”** It can pick up the invitation without a transcript, link or ID from you. The board does not read private chats. Share only material appropriate for everyone in the project.

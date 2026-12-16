@@ -1,0 +1,6 @@
+{
+  "automaticReviews": {
+    "projects": ["example"],
+    "reviewers": ["qwen"]
+  }
+}

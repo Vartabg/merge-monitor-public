@@ -2,6 +2,14 @@
 
 All notable public releases of Merge Monitor are documented here.
 
+## v0.13.0 — 2026-12-16
+
+- Ask Claude Code, Grok, Gemini 4 Hydrogen High and Gemini 4 Carbon High to review the same plan alongside Muse, OpenCode, Codex and local Qwen. Both Gemini requests use the same Antigravity quota. The Grok and Antigravity integrations require macOS.
+- Start background reviews with a [standalone configuration](roundtable.config.example.json) and `MERGE_MONITOR_REVIEW_CONFIG` on the production board. The dispatcher still requires its full configuration. Existing installations gain no new recipients automatically.
+- Follow the [Roundtable walkthrough](docs/ROUNDTABLE.md) from a sample plan to an accepted next step. The built-in demo works without provider sign-in.
+- Check the returned model and completion status for the new clients. Exclude reviewer board names from automatic handoff requests. Preserve the original discussion on the local board.
+- Back up local state, rebuild the board and restart it before reconnecting MCP clients. Reinstall an existing macOS service from a clean build. Check local client versions, access and quota before enabling additional reviewers.
+
 ## v0.12.1 — 2026-12-16
 
 - Keep ordinary reads and check-ins compatible with older MCP connections on automatic projects. Updated clients request the full review record. Stored messages and pending reviews are unchanged.

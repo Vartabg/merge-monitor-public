@@ -6,7 +6,7 @@ import { runReview } from "../scripts/review-adapters.mjs";
 export function createReviewRunner(
   board,
   dispatch,
-  { review = runReview, disk = freeDiskGiB } = {},
+  { review = runReview, disk = freeDiskGiB, projectPaths = [] } = {},
 ) {
   const active = new Map();
   const pool = dispatch?.automaticReviews;
@@ -21,7 +21,7 @@ export function createReviewRunner(
   async function execute(job, controller) {
     const signal = AbortSignal.any([controller.signal, AbortSignal.timeout(120000)]);
     try {
-      const response = await review(job, pool, signal);
+      const response = await review(job, pool, signal, projectPaths);
       signal.throwIfAborted();
       await board.advanceReview(job, "replied", response);
     } catch {

@@ -192,12 +192,16 @@ it("cancels stale requests, caps concurrent providers and waits for them on shut
 it("never launches a saved invitation under a different configuration", async () => {
   await only();
   const disabled = validateConfig({ agents: config.agents });
+  let contacted = false;
   runner = createReviewRunner(board, disabled, {
     review: async () => {
+      contacted = true;
       throw new Error("unexpected");
     },
   });
   await runner.tick();
+  await runner.drain();
+  expect(contacted).toBe(false);
   expect(round().automatic[0].status).toBe("failed");
 });
 

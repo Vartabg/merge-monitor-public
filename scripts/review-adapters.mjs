@@ -1,12 +1,22 @@
 import { mkdtemp, rm, writeFile } from "node:fs/promises";
 import { homedir, tmpdir } from "node:os";
 import { join } from "node:path";
-import { reviewerModel } from "./review-config.mjs";
+import { geminiReply, signedInSpec, singleReply } from "./review-clients.mjs";
+import { isolateReview } from "./review-sandbox.mjs";
+import { geminiReviewer, reviewerModel } from "./review-config.mjs";
 import { runOwnedChild } from "./worker-process.mjs";
 
 export function reviewPrompt(job) {
-  const { question, plan, nextStep, reviews } = job;
-  const input = JSON.stringify({ question, plan, nextStep, reviews });
+  const { question, plan, nextStep } = job;
+  const reviews = nextStep
+    ? job.reviews.map(({ verdict, rationale, recommendation }) => ({
+        verdict,
+        rationale,
+        recommendation,
+      }))
+    : undefined;
+  // Keep board identities local and avoid implicit CLI file references.
+  const input = JSON.stringify({ question, plan, nextStep, reviews }).replaceAll("@", "\\u0040");
   if (Buffer.byteLength(input) > 65536) throw new Error("Review input too large.");
   return [
     "You are an independent reviewer in a Roundtable. Reason only from the supplied material.",
@@ -100,7 +110,7 @@ export function reviewSpec(agent, cwd, pool) {
       'web_search="disabled"',
       "-",
     ]);
-  throw new Error("Unsupported reviewer.");
+  return signedInSpec(agent, command, pool);
 }
 
 const permissions = [{ action: "*", resource: "*", effect: "deny" }];
@@ -124,10 +134,12 @@ function parse(text) {
   return JSON.parse(text.trim().replace(/^\x60{3}(?:json)?\s*([\s\S]*?)\s*\x60{3}$/i, "$1"));
 }
 export function readReview(agent, output) {
+  if (agent === "auto-claude" || agent === "auto-grok") return parse(singleReply(agent, output));
   const events = output
     .trim()
     .split(/\r?\n/)
     .map((line) => JSON.parse(line));
+  if (geminiReviewer(agent)) return parse(geminiReply(agent, events));
   if (events.some((e) => ["error", "turn.failed", "tool_use"].includes(e.type)))
     throw new Error("Reviewer failed.");
   if (agent === "auto-muse") {
@@ -180,25 +192,28 @@ async function localReview(prompt, signal) {
   return parse(data.response);
 }
 
-export async function runReview(job, pool, signal) {
+export async function runReview(job, pool, signal, projectPaths = []) {
   const prompt = reviewPrompt(job);
   const { agent } = job;
   signal.throwIfAborted();
   if (agent === "auto-qwen") return localReview(prompt, signal);
   const cwd = await mkdtemp(join(tmpdir(), "merge-review-"));
   try {
-    const spec = reviewSpec(agent, cwd, pool);
-    if (agent === "auto-muse")
-      await writeFile(join(cwd, "brief.txt"), prompt, { mode: 0o600, flag: "wx" });
+    const spec = await isolateReview(agent, reviewSpec(agent, cwd, pool), projectPaths);
+    const filePrompt = agent === "auto-muse" || agent === "auto-grok";
+    if (filePrompt) await writeFile(join(cwd, "brief.txt"), prompt, { mode: 0o600, flag: "wx" });
     if (agent === "auto-opencode")
       await writeFile(join(cwd, "opencode.jsonc"), JSON.stringify(openCode), {
         mode: 0o600,
         flag: "wx",
       });
+    const input = geminiReviewer(agent)
+      ? JSON.stringify({ event: "user", message: { content: prompt } })
+      : prompt;
     const chunks = [];
     const run = await runOwnedChild(spec, {
       signal,
-      prompt: agent === "auto-muse" ? "" : prompt + "\n",
+      prompt: filePrompt ? "" : input + "\n",
       deadline: Date.now() + 120000,
       onStdout: (chunk) => chunks.push(chunk),
     });

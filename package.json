@@ -2,7 +2,7 @@
   "name": "merge-monitor",
   "description": "Local loopback workspace for parallel coding agents to share goals, decisions, evidence-backed handoffs, and Git worktree overlap checks.",
   "private": true,
-  "version": "0.12.1",
+  "version": "0.13.0",
   "type": "module",
   "scripts": {
     "dev": "node server/index.mjs --dev",
@@ -71,6 +71,8 @@
     "model-context-protocol",
     "coding-agents",
     "multi-agent",
+    "roundtable",
+    "plan-review",
     "local-first",
     "git-worktrees",
     "developer-tools"
