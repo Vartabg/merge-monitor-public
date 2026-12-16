@@ -17,6 +17,10 @@ const automaticNames = new Map([
   ["auto-opencode", "OpenCode"],
   ["auto-codex", "Codex"],
   ["auto-qwen", "Qwen"],
+  ["auto-claude", "Claude Code"],
+  ["auto-grok", "Grok"],
+  ["auto-gemini-hydrogen", "Gemini Hydrogen · Antigravity"],
+  ["auto-gemini-carbon", "Gemini Carbon · Antigravity"],
 ]);
 export const reviewerName = (agent: string) => automaticNames.get(agent) ?? agent;
 export const person = (agent: string) => (agent === "human" ? "You" : reviewerName(agent));

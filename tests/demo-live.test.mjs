@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { createServer } from "node:http";
 import { mkdir, mkdtemp, readdir, rm, stat, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
@@ -13,6 +13,7 @@ const REPO_ROOT = fileURLToPath(new URL("../", import.meta.url));
 const cleanups = [];
 
 afterEach(async () => {
+  vi.unstubAllEnvs();
   while (cleanups.length) {
     const fn = cleanups.pop();
     await fn().catch(() => undefined);
@@ -50,8 +51,10 @@ describe("first-run config ergonomics and port parsing", () => {
 
 describe("one-command disposable live demo (scripts/demo-live.mjs)", () => {
   it("seeds synthetic board, assignments, and live cross-worktree overlap, then cleans up temp dir", async () => {
+    vi.stubEnv("MERGE_MONITOR_REVIEW_CONFIG", join(tmpdir(), "missing-roundtable-settings.json"));
     const demo = await startDemo({ root: REPO_ROOT, port: 0 });
     cleanups.push(() => demo.close());
+    expect(demo.service.board.view("demo-app")).not.toHaveProperty("automaticReviewers");
 
     const healthRes = await fetch(`${demo.url}/api/health`);
     expect(healthRes.status).toBe(200);
@@ -124,6 +127,10 @@ describe("one-command disposable live demo (scripts/demo-live.mjs)", () => {
           blocker.close(() => accept());
         }),
     );
+    // Another test worker may also start a demo in the system temporary directory.
+    const isolated = await mkdtemp(join(tmpdir(), "demo-port-test-"));
+    cleanups.push(() => rm(isolated, { recursive: true, force: true }));
+    vi.stubEnv("TMPDIR", isolated);
     const beforeDirs = new Set(
       (await readdir(tmpdir())).filter((name) => name.startsWith("merge-monitor-demo-")),
     );
@@ -177,6 +184,7 @@ describe("one-command disposable live demo (scripts/demo-live.mjs)", () => {
       statePath: join(stateDir, "state.json"),
       startWorker: false,
       development: true,
+      reviewConfigPath: join(stateDir, "missing-review-config.json"),
     });
     cleanups.push(() => started.close());
 

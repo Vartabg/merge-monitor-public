@@ -6,9 +6,19 @@ const unique = (item) =>
     .min(1)
     .max(100)
     .refine((items) => new Set(items).size === items.length);
+const reviewerIds = [
+  "muse",
+  "opencode",
+  "codex",
+  "qwen",
+  "claude",
+  "grok",
+  "gemini-hydrogen",
+  "gemini-carbon",
+];
 const automaticReviews = z.strictObject({
   projects: unique(z.string().regex(/^[a-zA-Z0-9][a-zA-Z0-9._-]{0,79}$/)),
-  reviewers: unique(z.enum(["muse", "opencode", "codex", "qwen"])),
+  reviewers: unique(z.enum(reviewerIds)),
   minFreeDiskGiB: z.number().int().min(5).max(500).default(50),
   openCodeModel: z.enum(["ollama/qwen3:14b", "ollama/kimi-k3:cloud"]).optional(),
   codexModel: z
@@ -24,7 +34,10 @@ export function reviewConfig(input) {
   return { automaticReviews: result.data };
 }
 
-export const reservedReviewer = (name) => /^auto-(muse|opencode|codex|qwen)$/i.test(name);
+export const reservedReviewer = (name) =>
+  typeof name === "string" && reviewerIds.some((id) => "auto-" + id === name.toLowerCase());
+export const geminiReviewer = (agent) =>
+  agent === "auto-gemini-hydrogen" || agent === "auto-gemini-carbon";
 
 export function reviewerModel(pool, agent) {
   switch (agent) {
@@ -36,6 +49,14 @@ export function reviewerModel(pool, agent) {
       return pool.openCodeModel || "OpenCode default";
     case "auto-qwen":
       return "qwen3:14b";
+    case "auto-claude":
+      return "claude-haiku-4-5-20251001";
+    case "auto-grok":
+      return "grok-4.7-build";
+    case "auto-gemini-hydrogen":
+      return "gemini-4-hydrogen-high";
+    case "auto-gemini-carbon":
+      return "gemini-4-carbon-high";
   }
 }
 
@@ -47,8 +68,15 @@ export function reviewAudience(dispatch, project, agent) {
   );
   const lead = aliases.find((a) => a.boardAgent === agent)?.harness;
   const names = agent.toLowerCase().split(/[-._]/);
+  const googleLead = names.some((name) => ["agy", "antigravity", "gemini"].includes(name));
+  const knownModel = names.includes("carbon") || names.includes("hydrogen");
   const automaticReviewers = pool.reviewers
-    .filter((id) => id !== lead && !names.includes(id))
+    .filter((id) => {
+      if (id === lead || names.includes(id)) return false;
+      if (googleLead && geminiReviewer("auto-" + id))
+        return knownModel && !names.includes(id.split("-")[1]);
+      return true;
+    })
     .map((id) => "auto-" + id);
   return {
     automaticReviewers,

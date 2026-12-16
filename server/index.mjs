@@ -4,7 +4,17 @@ import { resolve, extname, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { isAllowedLoopbackHost } from "./api.mjs";
 import { readSafeText, validateConfig } from "../scripts/dispatch.mjs";
+import { reviewConfig } from "../scripts/review-config.mjs";
 import { createService } from "./service.mjs";
+
+async function readBoardReviewConfig(path) {
+  const value = JSON.parse(await readSafeText(path));
+  // Only the foreground board accepts a standalone reviewer list. The optional
+  // chat dispatcher still requires a full configuration with launch targets.
+  if (value && Object.hasOwn(value, "automaticReviews") && Object.keys(value).length === 1)
+    return { agents: [], ...reviewConfig(value.automaticReviews) };
+  return validateConfig(value);
+}
 
 export async function startServer({
   root = fileURLToPath(new URL("../", import.meta.url)),
@@ -16,7 +26,7 @@ export async function startServer({
   reviewConfigPath,
 } = {}) {
   const dispatch = !development && reviewConfigPath
-    ? validateConfig(JSON.parse(await readSafeText(reviewConfigPath))) : undefined;
+    ? await readBoardReviewConfig(reviewConfigPath) : undefined;
   const service = await createService(root, {
     dispatch,
     configPath,

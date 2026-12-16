@@ -1,54 +1,26 @@
 {
   "format": 1,
-  "sourceCommit": "627707df4f2e28202d7b98f181d1f45be4545390",
-  "basePublicCommit": "40de35eced6dd2d33cdb6f6414f7442546090ce5",
-  "publication": "v0.12.1",
+  "sourceCommit": "dc2232fb4ae4baa925e0b328b4b8b6d6ad4a689b",
+  "basePublicCommit": "65b5c5d2d27cc19e664a6c3d00f1dba1256674a4",
+  "publication": "v0.13.0",
   "license": "MIT",
   "includesGitHistory": false,
   "files": [
     {
       "path": ".gitignore",
-      "sha256": "c505510095a46f33f1c14ed98af4668029ef532dd2c7c85d50c95d7adc61d078"
+      "sha256": "a3eaba0d34e194587aea81295601e0508e68a6d44be6b5f681c0848dc78d1690"
     },
     {
       "path": "CHANGELOG.md",
-      "sha256": "785d47e300bdb8320a1c275d4c2d7e7b2bf2b32a54a2fcf43b63e7d107bf0b57"
+      "sha256": "7404bba6c4404bf77be6c1bb2280ff0a83ffe34f0b33ff7a03a27e3d6f51ebd9"
     },
     {
       "path": "CONTRIBUTING.md",
       "sha256": "7f7d637599719c8329ca8b4fb619b9e2a5d2466c77c501055ca91dccc7e98b2b"
     },
     {
-      "path": "LICENSE",
-      "sha256": "1db3e15bbb92319525a79ea36d695b24ac5095a847710d41db060ec31e773643"
-    },
-    {
-      "path": "README.md",
-      "sha256": "81ec32305dc7ed82f1722c850bcf55521efb7458894e648a2bac522d197572fc"
-    },
-    {
-      "path": "SECURITY.md",
-      "sha256": "db4380f2766966f0babe9358c3792840688d88e9fb0607901b43c4d746938f3b"
-    },
-    {
       "path": "dispatch.config.example.json",
       "sha256": "ad72d93537546addc6777f7eacc6221414e81f3ca7ac4e00e2f70ac61a8e6987"
-    },
-    {
-      "path": "docs/SAVED_DECISIONS.md",
-      "sha256": "ab4173624c3bd10a6337ae71009bd999eb4551de066a8aa3f5f39b606348ec37"
-    },
-    {
-      "path": "docs/TEAM_BOARD.md",
-      "sha256": "29b299278061109ba6f40ccc37a66b6e5460c6a23930451d5af16af2ddfed4ae"
-    },
-    {
-      "path": "docs/TEAM_DISPATCH.md",
-      "sha256": "fc5422d5218808e608b9ca6696fbc78f509999177d8bd7a322c679f886d9d3d3"
-    },
-    {
-      "path": "docs/TEAM_WORKERS.md",
-      "sha256": "dccb21ca2ea6cd2b3f674968804804de1575e7ac5217f8814735a52871e1516e"
     },
     {
       "path": "docs/assets/board-handoff.png",
@@ -57,6 +29,18 @@
     {
       "path": "docs/assets/project-checks.png",
       "sha256": "493cbdd669a0da2236ae075b27b7620ee1ab71af9ed49e70c39f1335ead7e250"
+    },
+    {
+      "path": "docs/assets/roundtable-automatic.png",
+      "sha256": "796c96941bd07dce27892495aa0542465f19c83fbf03ac1a0405dc7e4ddb8b70"
+    },
+    {
+      "path": "docs/assets/roundtable-handoff.png",
+      "sha256": "59b072b36ee9479589eabf6769813f0fbccb5dbbd40678e8e7a4f85315a88c35"
+    },
+    {
+      "path": "docs/assets/roundtable-setup.png",
+      "sha256": "78b502ec4eb451dee868cdaafa55e20d46da34b38b2db07d9de02ded009c475a"
     },
     {
       "path": "docs/assets/roundtable.png",
@@ -68,7 +52,7 @@
     },
     {
       "path": "docs/openapi.json",
-      "sha256": "8d50973d54e675eca9dbe2c3cda2adc7cf42a39437b0ecdfc9a13fd714a10587"
+      "sha256": "a764de665fc2aac53d0ea702d4f633b2a6526381f7f4ba015d1e0d1e9815c7c0"
     },
     {
       "path": "docs/public-release/CONTRIBUTING.md",
@@ -80,11 +64,31 @@
     },
     {
       "path": "docs/public-release/README.md",
-      "sha256": "2c65a33a576ed61182627b45d914f7b17010356998d55f158174d4930110bac5"
+      "sha256": "5c72959e759545456674d8e3e481a6bf34d9063534b47bfcb466de2d15656c58"
     },
     {
       "path": "docs/public-release/SECURITY.md",
       "sha256": "db4380f2766966f0babe9358c3792840688d88e9fb0607901b43c4d746938f3b"
+    },
+    {
+      "path": "docs/ROUNDTABLE.md",
+      "sha256": "eb51e79190ba89e90593a72d6277768baa4aa2e6e64420810d600445b5322a7d"
+    },
+    {
+      "path": "docs/SAVED_DECISIONS.md",
+      "sha256": "ab4173624c3bd10a6337ae71009bd999eb4551de066a8aa3f5f39b606348ec37"
+    },
+    {
+      "path": "docs/TEAM_BOARD.md",
+      "sha256": "4888c4f99d3db4291b629a8431af30438fdab678a021082d34be40de33f78f16"
+    },
+    {
+      "path": "docs/TEAM_DISPATCH.md",
+      "sha256": "337734a5cc9e11e87cda75b6133cae930e7559c6745114ae9aee00a71b3ccfed"
+    },
+    {
+      "path": "docs/TEAM_WORKERS.md",
+      "sha256": "dccb21ca2ea6cd2b3f674968804804de1575e7ac5217f8814735a52871e1516e"
     },
     {
       "path": "eslint.config.mjs",
@@ -93,6 +97,10 @@
     {
       "path": "index.html",
       "sha256": "9c91df83667d6ec173760047875c67c416df1498f16f409c5c5529a0f2458619"
+    },
+    {
+      "path": "LICENSE",
+      "sha256": "1db3e15bbb92319525a79ea36d695b24ac5095a847710d41db060ec31e773643"
     },
     {
       "path": "monitor.config.example.json",
@@ -104,11 +112,19 @@
     },
     {
       "path": "package-lock.json",
-      "sha256": "fc208779dce81d4789eb838c3cb42009a00ba83f2d5419894c7f99b52bb1bc25"
+      "sha256": "4a94fc38f628111b41cea14ee002c94bbf39533fd3d6a394b725706b0eb62e2b"
     },
     {
       "path": "package.json",
-      "sha256": "1f1be0270df16d52a60a5752ac04abe62de259403a31c1653a5b7ebed1503a02"
+      "sha256": "12484ca279dae83b8dc966cd9b4e4245da8ab14f1e962f2cdfb70347a9e3ba40"
+    },
+    {
+      "path": "README.md",
+      "sha256": "4a148fc31e48c636913c3c696fc1d4c82c43feaf10cf5160dfc7a48c4148be3b"
+    },
+    {
+      "path": "roundtable.config.example.json",
+      "sha256": "d922098abea553cdabc3ba526d99665369c9c304fd0ec7487b186a285163c2b7"
     },
     {
       "path": "scripts/agent-args.mjs",
@@ -168,7 +184,7 @@
     },
     {
       "path": "scripts/export-public.mjs",
-      "sha256": "65284ae6148138491b940fda49554a3d85a4bd1d2d17e2f14e11697ed9b31e67"
+      "sha256": "238b8ca930f0627a88c91e5589210c348bffc1511a3b24ad54d0ada4682f851f"
     },
     {
       "path": "scripts/generate-api.mjs",
@@ -184,11 +200,19 @@
     },
     {
       "path": "scripts/review-adapters.mjs",
-      "sha256": "58065f10b69da05f0a0a36a4645a034588b86d12ab8668d06295d3bb6a989c28"
+      "sha256": "7458c951f447bb468530688474d405e7767fd6e74452dbce5c70bf9eda957e41"
+    },
+    {
+      "path": "scripts/review-clients.mjs",
+      "sha256": "47c46c19d9f858359da3a7e10ce692a9497a70fdcb4b771ea203429a30c78271"
     },
     {
       "path": "scripts/review-config.mjs",
-      "sha256": "a4e17d55419087ebca3687a2d10842dbd96a2a897648c3219dbc2bead943d60e"
+      "sha256": "d9e3fcdc08ef430adfdf98be9ecdbc8b0f9238333f6e1ff23a5cd5e23f478753"
+    },
+    {
+      "path": "scripts/review-sandbox.mjs",
+      "sha256": "dee0a1cc0e1616384546a991d5ada76797a4842f1817cbb25750f919b87ea242"
     },
     {
       "path": "scripts/roundtable-dispatch.mjs",
@@ -239,6 +263,10 @@
       "sha256": "545cb8c85afd159409cf2ff0771c1eb9975e76a43f4e8fc722286d4e2c4c68a6"
     },
     {
+      "path": "SECURITY.md",
+      "sha256": "b93f4435c6a68c4407545be8e426e8efbbbf2010c3674b66803ce19686c76f3a"
+    },
+    {
       "path": "server/api.mjs",
       "sha256": "603cbbc164d76f61f251b74dcd309cc5eb380834fbc94417ee3cc43fa9b59e04"
     },
@@ -264,7 +292,7 @@
     },
     {
       "path": "server/automatic-reviews.mjs",
-      "sha256": "8859d2fda85b791a17b6979a2ac492b9756b75411f4c7a8a17933d76e19c1f28"
+      "sha256": "39a59f23e6b694864b94fe0c7290a7abb183c89dd2e2f5e7180d60e942d310a1"
     },
     {
       "path": "server/board-contract.mjs",
@@ -312,7 +340,7 @@
     },
     {
       "path": "server/index.mjs",
-      "sha256": "00976402bf6054c23186d6d79d677f7e97934698e989f053b9e7a1c997f7dadf"
+      "sha256": "45d000402a234edd08b0398631a5681e3768267a888f91bcc6e66144a35db589"
     },
     {
       "path": "server/inspection.mjs",
@@ -344,7 +372,7 @@
     },
     {
       "path": "server/service.mjs",
-      "sha256": "7a114373e5e3f4584ef3583a7e7b21e171a33517159c5ef859c3aa35e3b2debc"
+      "sha256": "6df494582cab04ae80722987c64e5879caac9efff4ef894603f2c40adb7023a8"
     },
     {
       "path": "server/state.mjs",
@@ -387,6 +415,14 @@
       "sha256": "f088dd8599ba543e3b34384f16ef6f53abc4eec47021b0bfad81cd51f4453174"
     },
     {
+      "path": "src/api.generated.ts",
+      "sha256": "2cc7612c793a5e2b08f3c792c88fa1f5ae4258c4ba44e62f990731a93b2ca213"
+    },
+    {
+      "path": "src/api.ts",
+      "sha256": "5d28c9db03004fb3aadf134c2f0ae3d152717792fb7d758733c5c4a37522c20b"
+    },
+    {
       "path": "src/App.tsx",
       "sha256": "94e59e664b82b4fd28d2edba3d0df09f7086d5b80e0fe14bbabca23a668d3466"
     },
@@ -415,6 +451,10 @@
       "sha256": "156106ef10ea18c03ba8ffe94230aa5159f967409b692ba0a738a4ebd25e4a41"
     },
     {
+      "path": "src/assignmentTypes.ts",
+      "sha256": "cc6f9ecd7de3160328146718e2391cd1df4836ceedefbe7f1cd133ddf0d2c74b"
+    },
+    {
       "path": "src/AutomaticProgress.tsx",
       "sha256": "3e9f32dde51c14b7def9a8ab9314c5c18148bff2bdcce9ce30b91327ed72d9ca"
     },
@@ -429,6 +469,10 @@
     {
       "path": "src/BoardGoal.tsx",
       "sha256": "d9b31829465ce599255bbfbe9ff341fb71fc0b382182d203c998f771b52593e5"
+    },
+    {
+      "path": "src/boardHelpers.ts",
+      "sha256": "db48fe3e7eb42b0d8602d71a5da7d92a7986c596088c0511b23d52c2dd790aa0"
     },
     {
       "path": "src/BoardMembers.tsx",
@@ -455,74 +499,6 @@
       "sha256": "df6796a7bb4ed0bf884ab33948be2deb7d21adb5bb1ce45cf994761a38769393"
     },
     {
-      "path": "src/ProjectCopy.tsx",
-      "sha256": "fee03fbebfba2f6fddf095c59dd569614928301eb56a2f1bbd37fafec866a63a"
-    },
-    {
-      "path": "src/ProjectReport.tsx",
-      "sha256": "934bc7649f5ba1bbee2f07e549d6fec4c835f5d5bc06fc366f93e88a5e8409f9"
-    },
-    {
-      "path": "src/RepoDashboard.tsx",
-      "sha256": "06106f5f5c725e0d5be4d9e9aec0563973d7117319a8ed62f5868d00fafd2a7a"
-    },
-    {
-      "path": "src/Roundtable.tsx",
-      "sha256": "26b1654c3812a6734b9b2f2a8ae59a64c5de7d22503717266c80464dcb62be3b"
-    },
-    {
-      "path": "src/RoundtableChoice.tsx",
-      "sha256": "2f872504cbead7f9260c98de884b7ea928098ccada9f29aa809f76abb8f3dc54"
-    },
-    {
-      "path": "src/RoundtableForm.tsx",
-      "sha256": "2d04f687ba321706219c4f666a37e6a06c689248f3029794d66ca930598c0952"
-    },
-    {
-      "path": "src/SendMessageStep.tsx",
-      "sha256": "82b4d5938de2cdf0af4a4ce9d84da861033c35161a254f7451e5719034e00742"
-    },
-    {
-      "path": "src/TaskContextEditor.tsx",
-      "sha256": "15814ff281d0dd8f58961c3fbd0c7ccbe08510763c2e61b9859791c041800223"
-    },
-    {
-      "path": "src/TaskList.tsx",
-      "sha256": "9036937fabc0764061dab6f2c9611c55973f92bccbb59e17e79a5d90ae72a589"
-    },
-    {
-      "path": "src/TaskPicker.tsx",
-      "sha256": "c932937c4c729b88a2b975eee01c460cfaf632350a79617e57cba6d1b4394b2f"
-    },
-    {
-      "path": "src/TeamDesk.tsx",
-      "sha256": "912be5d16eb045173fd5f5730b2ff68b3ba2748ea7c2aa72426ed82b14e74bcd"
-    },
-    {
-      "path": "src/WorkGuide.tsx",
-      "sha256": "411e8d1525afe695df902120d2330b11ed88ce504c9e985e88e557a3bf6e33d1"
-    },
-    {
-      "path": "src/WorkerPanel.tsx",
-      "sha256": "bcccd7067cdab91ff9d831f6eb4979220b5cdc9251a694196a9b4d5e9ed4d6b8"
-    },
-    {
-      "path": "src/api.generated.ts",
-      "sha256": "2cc7612c793a5e2b08f3c792c88fa1f5ae4258c4ba44e62f990731a93b2ca213"
-    },
-    {
-      "path": "src/api.ts",
-      "sha256": "5d28c9db03004fb3aadf134c2f0ae3d152717792fb7d758733c5c4a37522c20b"
-    },
-    {
-      "path": "src/assignmentTypes.ts",
-      "sha256": "cc6f9ecd7de3160328146718e2391cd1df4836ceedefbe7f1cd133ddf0d2c74b"
-    },
-    {
-      "path": "src/boardHelpers.ts",
-      "sha256": "715c70fbcafb7767a6049bbc0ee1a61ed15296f043084d48d3ce6a7df873ca90"
-    },
-    {
       "path": "src/format.ts",
       "sha256": "af2f0c7134f68c195fa3c80012d84a6db1e6d1867d8e8b86e80d29cb5672308c"
     },
@@ -539,12 +515,40 @@
       "sha256": "d2b7c1666fc10c719358358d3d327eea3ced85801b5c6b39022eb38cdb84e77b"
     },
     {
+      "path": "src/ProjectCopy.tsx",
+      "sha256": "fee03fbebfba2f6fddf095c59dd569614928301eb56a2f1bbd37fafec866a63a"
+    },
+    {
+      "path": "src/ProjectReport.tsx",
+      "sha256": "934bc7649f5ba1bbee2f07e549d6fec4c835f5d5bc06fc366f93e88a5e8409f9"
+    },
+    {
       "path": "src/projectStorage.ts",
       "sha256": "4aaf8dcb474cd291acb487121775fced6249edae6b8578315bb3c9c2941e2387"
     },
     {
+      "path": "src/RepoDashboard.tsx",
+      "sha256": "06106f5f5c725e0d5be4d9e9aec0563973d7117319a8ed62f5868d00fafd2a7a"
+    },
+    {
       "path": "src/reportSummary.ts",
       "sha256": "a32679115ee159eff3ff8d20f83c21bcaad46fb373cce316ba074c5cca569767"
+    },
+    {
+      "path": "src/Roundtable.tsx",
+      "sha256": "26b1654c3812a6734b9b2f2a8ae59a64c5de7d22503717266c80464dcb62be3b"
+    },
+    {
+      "path": "src/RoundtableChoice.tsx",
+      "sha256": "2f872504cbead7f9260c98de884b7ea928098ccada9f29aa809f76abb8f3dc54"
+    },
+    {
+      "path": "src/RoundtableForm.tsx",
+      "sha256": "2d04f687ba321706219c4f666a37e6a06c689248f3029794d66ca930598c0952"
+    },
+    {
+      "path": "src/SendMessageStep.tsx",
+      "sha256": "82b4d5938de2cdf0af4a4ce9d84da861033c35161a254f7451e5719034e00742"
     },
     {
       "path": "src/styles/assignments.css",
@@ -595,8 +599,24 @@
       "sha256": "0ddc8b769c72fb76de3166ad7ae2596b906dbd9fb5404828d951911c864039b5"
     },
     {
+      "path": "src/TaskContextEditor.tsx",
+      "sha256": "15814ff281d0dd8f58961c3fbd0c7ccbe08510763c2e61b9859791c041800223"
+    },
+    {
+      "path": "src/TaskList.tsx",
+      "sha256": "9036937fabc0764061dab6f2c9611c55973f92bccbb59e17e79a5d90ae72a589"
+    },
+    {
+      "path": "src/TaskPicker.tsx",
+      "sha256": "c932937c4c729b88a2b975eee01c460cfaf632350a79617e57cba6d1b4394b2f"
+    },
+    {
       "path": "src/taskPresentation.ts",
       "sha256": "9a59db498a111169cba012ff35de60885e81c1292bbf6000b0569147c4492d8d"
+    },
+    {
+      "path": "src/TeamDesk.tsx",
+      "sha256": "912be5d16eb045173fd5f5730b2ff68b3ba2748ea7c2aa72426ed82b14e74bcd"
     },
     {
       "path": "src/types.ts",
@@ -609,6 +629,14 @@
     {
       "path": "src/useStatus.ts",
       "sha256": "0749c675cce87c31866f0fa6c09419c8701e996865917d2b34931f8df84fab85"
+    },
+    {
+      "path": "src/WorkerPanel.tsx",
+      "sha256": "bcccd7067cdab91ff9d831f6eb4979220b5cdc9251a694196a9b4d5e9ed4d6b8"
+    },
+    {
+      "path": "src/WorkGuide.tsx",
+      "sha256": "411e8d1525afe695df902120d2330b11ed88ce504c9e985e88e557a3bf6e33d1"
     },
     {
       "path": "tests/agent-check-fixture.mjs",
@@ -652,7 +680,7 @@
     },
     {
       "path": "tests/automatic-reviews.test.mjs",
-      "sha256": "43ab327b922ab8f755e4c51a1989d928c92e890bf9c3d2e748d77b9bc8c4e117"
+      "sha256": "7e61956b5ca0283b85ccd52c32500a80840c998087bbd0de8f5faf18df84ee5e"
     },
     {
       "path": "tests/board-api.test.mjs",
@@ -700,7 +728,7 @@
     },
     {
       "path": "tests/demo-live.test.mjs",
-      "sha256": "4cf1bd21abbd7e0f4a65d7e0d9c8a03ac8cade8f1e559930803b61f271ec1ea3"
+      "sha256": "b04b0606b48385292e1a6fa395d8ce96dbacf617654ea536dfe831e3ea2dc7a4"
     },
     {
       "path": "tests/dispatch-pass1.test.mjs",
@@ -752,7 +780,7 @@
     },
     {
       "path": "tests/public-release.test.mjs",
-      "sha256": "842f06da47bb925303fc7bbfe75c060a30a52e31b008a4b05f7d6c128a481ed7"
+      "sha256": "35398c18feda29d908f2eee5fb666103db9dcd8973f97911a96b9693a2b72c54"
     },
     {
       "path": "tests/publication-fixture.mjs",
@@ -775,8 +803,20 @@
       "sha256": "dbf45ec0fb6ff158916545120625fa37785c949f00301aba2ce4bf5e4c54bb3b"
     },
     {
+      "path": "tests/review-sandbox.test.mjs",
+      "sha256": "a85a692aa866952f1554f372afd5c2dc56bfc62f25bdba2db0e17a22d9ad4229"
+    },
+    {
+      "path": "tests/reviewer-access.test.mjs",
+      "sha256": "c067437ff328e90827cf3df1e08962209da6006a95da217642103e5d849cb8f2"
+    },
+    {
       "path": "tests/roundtable-api.test.mjs",
       "sha256": "9a8179020ab9577b048fa54e2bfeff2d33db4538bc99b507c6ab55d6acf80f29"
+    },
+    {
+      "path": "tests/roundtable-config.test.mjs",
+      "sha256": "645f1c9d6b97b88c88f932951cbf38204325c251ecc0a85e16185684fbf3c893"
     },
     {
       "path": "tests/roundtable-dispatch.test.mjs",

@@ -48,7 +48,9 @@ async function openService({ statePath, config, release, startWorker, dispatch, 
   const executions = await createExecutionStore(resolve(`${statePath}.runtime`, "executions.json"));
   const monitor = new Monitor(config, store);
   const worker = createWorker(monitor, { executions });
-  const reviews = createReviewRunner(board, dispatch);
+  const reviews = createReviewRunner(board, dispatch, {
+    projectPaths: config.repos.map(repo => repo.path),
+  });
   let closing;
   if (startWorker) worker.start();
   return {

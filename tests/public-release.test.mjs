@@ -25,6 +25,10 @@ async function candidate() {
   await put("docs/openapi.json", "{}\n");
   await put("src/demo.ts", "export const demo = true;\n");
   await put("monitor.config.json", JSON.stringify({ path: "/private/local/project" }));
+  await put("roundtable.config.example.json", JSON.stringify({ automaticReviews: { projects: ["example"], reviewers: ["qwen"] } }));
+  await put("roundtable.config.json", "Private configuration");
+  await put("docs/ROUNDTABLE.md", "Roundtable walkthrough");
+  await put("docs/assets/roundtable-setup.png", "fixture");
   await put("docs/plans/private.md", "Private plan marker\n");
   await put("docs/public-release/RELEASE-PLAN.md", "PRIVATE_RELEASE_PLAN_MARKER\n");
   await put("docs/public-release/future-internal-note.md", "PRIVATE_FUTURE_NOTE_MARKER\n");
@@ -51,6 +55,10 @@ it("exports committed allowlisted files with hashes, excluding private config, p
   expect(await readdir(f.output)).not.toContain(".git");
   expect(await readdir(f.output)).not.toContain(".env");
   await expect(stat(join(f.output, "monitor.config.json"))).rejects.toThrow();
+  await expect(stat(join(f.output, "roundtable.config.json"))).rejects.toThrow();
+  expect(await readFile(join(f.output, "roundtable.config.example.json"), "utf8")).toContain("qwen");
+  expect(await readFile(join(f.output, "docs/ROUNDTABLE.md"), "utf8")).toContain("Roundtable walkthrough");
+  expect(await readFile(join(f.output, "docs/assets/roundtable-setup.png"), "utf8")).toBe("fixture");
   expect(await readFile(join(f.output, "monitor.config.example.json"), "utf8")).not.toContain("/private/local/project");
   expect(await readFile(join(f.output, "dispatch.config.example.json"), "utf8")).toContain("/Users/you/code/your-project");
   expect(await readFile(join(f.output, ".gitignore"), "utf8")).toContain("dispatch.config.json");

@@ -6,6 +6,8 @@ Merge Monitor is intended for one trusted local workstation. Host/Origin checks 
 
 Board text is untrusted context. A message, acknowledgment, or resolution is not permission to run commands, change scope, merge code or publish a release. Verify evidence appropriate to the action.
 
+Automatic Roundtable reviewers are optional. Any checked-in lead in an enabled project can share a submitted plan with those providers. An offer also shares the review contents and proposed next step. The service omits reviewer name fields, but text can still identify people. Review the audience, quota and provider policies before enabling clients. Use trusted local binaries and keep credentials and private transcripts out of submissions. See the [setup guide](docs/ROUNDTABLE.md#add-reviewers).
+
 Keep local configuration and state outside commits. A secret scan can detect known credential patterns but is not a complete privacy or security review.
 
 State directories and files must be owner-private, regular and nonsymlink; files must have a single link. The service rejects unsafe existing paths rather than changing their permissions. Atomic file replacement is not a sandbox against hostile code running as the same operating-system user, a multi-process lock, or a power-loss durability guarantee. Run one service per state file and preserve a backup before upgrades.

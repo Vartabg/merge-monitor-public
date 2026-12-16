@@ -6,3 +6,4 @@ coverage/
 .env*
 monitor.config.json
 dispatch.config.json
+roundtable.config.json
