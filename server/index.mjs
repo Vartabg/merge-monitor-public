@@ -3,6 +3,7 @@ import { readFile, stat } from "node:fs/promises";
 import { resolve, extname, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { isAllowedLoopbackHost } from "./api.mjs";
+import { readSafeText, validateConfig } from "../scripts/dispatch.mjs";
 import { createService } from "./service.mjs";
 
 export async function startServer({
@@ -12,8 +13,12 @@ export async function startServer({
   statePath,
   startWorker = true,
   development = false,
+  reviewConfigPath,
 } = {}) {
+  const dispatch = !development && reviewConfigPath
+    ? validateConfig(JSON.parse(await readSafeText(reviewConfigPath))) : undefined;
   const service = await createService(root, {
+    dispatch,
     configPath,
     statePath,
     startWorker,
@@ -111,8 +116,10 @@ export async function startServer({
       server.listen(port, "127.0.0.1", accept);
     });
     server.on("close", service.close);
+    if (!development && (dispatch?.automaticReviews || service.board.pendingReviews().length))
+      service.startReviews();
   } catch (error) {
-    service.close();
+    await service.close();
     await closeVite().catch(() => undefined);
     throw error;
   }
@@ -130,11 +137,11 @@ export async function startServer({
             });
           })
         : Promise.resolve();
-      service.close();
       await closeVite();
       server.closeIdleConnections();
       server.closeAllConnections();
       await serverClosed;
+      await service.close();
     })();
     return closePromise;
   };
@@ -148,6 +155,7 @@ if (
 ) {
   const { server, close } = await startServer({
     development: process.argv.includes("--dev"),
+    reviewConfigPath: process.env.MERGE_MONITOR_REVIEW_CONFIG,
   });
   console.log(
     `[Merge Monitor] Listening → http://127.0.0.1:${server.address().port}`,

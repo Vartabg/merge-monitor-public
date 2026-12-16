@@ -380,7 +380,15 @@ function ProjectBoard({ project }: { project: string }) {
             }
             onCancel={closeGoal}
           />
-          <Roundtable room={room} stale={stale} disabled={disabled} act={act} />
+          <Roundtable
+            room={room}
+            automatic={data?.automaticReviewers}
+            aliases={data?.interactiveAliases}
+            models={data?.automaticModels}
+            stale={stale}
+            disabled={disabled}
+            act={act}
+          />
           <section
             className="board-attention"
             aria-labelledby="attention-heading"

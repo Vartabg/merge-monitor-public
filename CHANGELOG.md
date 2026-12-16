@@ -2,6 +2,12 @@
 
 All notable public releases of Merge Monitor are documented here.
 
+## v0.12.0 — 2026-12-16
+
+- Opt in by project to background Roundtable reviews from Muse, OpenCode, Codex and local Qwen. Reviewers receive the submitted brief without needing a chat check-in. Providers may use quota.
+- Select a respondent to request an explicit acceptance and a concrete follow-up proposal. The board and MCP tools report pending, held and failed responses separately.
+- Keep one service per state file. Back up the board before upgrading, reinstall the service and reconnect MCP clients. Older strict clients cannot read the extended automatic roster. Background reviews remain off without configuration.
+
 ## v0.11.0 — 2026-12-16
 
 - **Roundtable** lets a lead ask several agents to review the same plan, compare reasons and recommendations, and offer the next step to a respondent. The original lead stays in place until acceptance.

@@ -90,6 +90,7 @@ export function renderLaunchAgentPlist({
 }
 
 export function renderServerPlist({
+  reviewConfigPath,
   label = DEFAULT_SERVICE_LABEL,
   nodePath,
   root,
@@ -106,6 +107,7 @@ export function renderServerPlist({
     environmentVariables: {
       PATH: pathEnv,
       PORT: String(port),
+      ...(reviewConfigPath ? { MERGE_MONITOR_REVIEW_CONFIG: reviewConfigPath } : {}),
       ...(staleHours ? { [key]: String(staleHours) } : {}),
     },
     stdoutPath,

@@ -10,17 +10,15 @@ import type { components } from "../src/api.generated";
 
 afterEach(cleanup);
 const at = "2026-12-16T15:00:00Z";
-const members = ["writer", "peer", "other", "human", "board-dispatcher", "stale"].map(
-  (agent) => ({
-    agent,
-    state: "working" as const,
-    task: "Review",
-    scope: "Test",
-    checkedInAt: at,
-    lastReadAt: "",
-    lastReadSequence: 0,
-  }),
-);
+const members = ["writer", "peer", "other", "human", "board-dispatcher", "stale"].map((agent) => ({
+  agent,
+  state: "working" as const,
+  task: "Review",
+  scope: "Test",
+  checkedInAt: at,
+  lastReadAt: "",
+  lastReadSequence: 0,
+}));
 const room: Report["room"] = {
   project: "demo",
   goal: "Ship",
@@ -62,6 +60,47 @@ const view = (act: () => Promise<boolean>, r?: typeof round, disabled = false) =
     />
   </main>
 );
+
+it("preselects background seats without duplicate chats and shows a failed review separately", async () => {
+  const user = userEvent.setup();
+  const act = vi.fn().mockResolvedValue(true);
+  const auto = {
+    ...round,
+    reviewers: ["peer", "auto-muse"],
+    automatic: [{ agent: "auto-muse", model: "Example", status: "failed" as const }],
+  };
+  render(
+    <Roundtable
+      room={{ ...room, roundtables: [auto] }}
+      automatic={["auto-muse"]}
+      aliases={["peer"]}
+      stale={new Set()}
+      disabled={false}
+      act={act}
+    />,
+  );
+  expect(screen.getByText(/No review received/)).toBeVisible();
+  expect(screen.queryByText(/Waiting for Muse/)).toBeNull();
+  await user.click(screen.getByRole("button", { name: "Start a Roundtable" }));
+  expect(screen.getByRole("checkbox", { name: /Muse/ })).toBeChecked();
+  expect(screen.getByRole("checkbox", { name: /peer/ })).not.toBeChecked();
+  expect(screen.getByText(/account quota/)).toBeVisible();
+});
+
+it("shows the accepted automatic proposal alongside the original next step", () => {
+  render(
+    view(vi.fn(), {
+      ...round,
+      phase: "closed",
+      acceptedAt: at,
+      lead: "auto-muse",
+      proposal: "Check the links before release.",
+      choice: { lead: "auto-muse", agent: "writer", nextStep: "Draft a plan.", revision: 2 },
+    }),
+  );
+  expect(screen.getByText(/Check the links before release/)).toBeVisible();
+  expect(screen.getByText(/Draft a plan/)).toBeVisible();
+});
 
 it("preselects current helpers, keeps a failed draft and reuses its ID on retry", async () => {
   const user = userEvent.setup();

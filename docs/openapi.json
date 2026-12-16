@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Merge Monitor local API",
-    "version": "0.11.0"
+    "version": "0.12.0"
   },
   "components": {
     "schemas": {
@@ -1371,6 +1371,45 @@
               "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,79}$"
             },
             "maxItems": 100
+          },
+          "automaticReviewers": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,79}$"
+            },
+            "maxItems": 99
+          },
+          "automaticModels": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "agent": {
+                  "type": "string",
+                  "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,79}$"
+                },
+                "model": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 100
+                }
+              },
+              "required": [
+                "agent",
+                "model"
+              ]
+            },
+            "maxItems": 99
+          },
+          "interactiveAliases": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,79}$"
+            },
+            "maxItems": 100
           }
         },
         "required": [
@@ -1638,6 +1677,26 @@
           "at"
         ]
       },
+      "AutomaticAcceptance": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "accept": {
+            "type": "boolean",
+            "const": true
+          },
+          "proposal": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1600,
+            "pattern": "\\S"
+          }
+        },
+        "required": [
+          "accept",
+          "proposal"
+        ]
+      },
       "Roundtable": {
         "type": "object",
         "additionalProperties": false,
@@ -1741,6 +1800,47 @@
             "type": "string",
             "minLength": 1,
             "maxLength": 40
+          },
+          "proposal": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1600,
+            "pattern": "\\S"
+          },
+          "automatic": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "agent": {
+                  "type": "string",
+                  "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,79}$"
+                },
+                "model": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 100
+                },
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "queued",
+                    "running",
+                    "held",
+                    "failed",
+                    "replied",
+                    "cancelled"
+                  ]
+                }
+              },
+              "required": [
+                "agent",
+                "model",
+                "status"
+              ]
+            },
+            "maxItems": 99
           }
         },
         "required": [

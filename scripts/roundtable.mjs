@@ -10,12 +10,12 @@ const tools = [
   [
     "team_start_roundtable",
     "roundtable-start",
-    "Ask peers for a plan review. Generate a lowercase UUID roundId and reuse it for identical retries. Send only a shareable question and plan. Omit reviewers for all other current working/idle agents, or name checked-in peers. This can wake explicitly opted-in local chats.",
+    "Ask peers for a plan review. Generate a lowercase UUID roundId and reuse it for identical retries. Send only a shareable question and plan. Omit reviewers to include current working/idle peers and enabled background reviewers, or select names from check-ins and automaticReviewers. This shares the submitted brief with selected providers and can use quota or wake opted-in chats.",
   ],
   [
     "team_get_roundtable",
     "roundtable-show",
-    "Read one project's plan and reviews grouped by verdict, missing names, revision, next step and current lead. Use briefOnly true before reviewing. Pass afterRevision and waitSeconds (1–50) to wait for new replies or acceptance.",
+    "Read one project's plan and reviews grouped by verdict, missing names, revision, next step and current lead. Use briefOnly true before reviewing. To gather automatic reviews, repeat with afterRevision and waitSeconds (1–50) while automaticPending has queued or running reviewers. Report held or failed names separately. Do not wait for manual inboxes to summarize.",
   ],
   [
     "team_review_roundtable",
@@ -135,11 +135,19 @@ export async function runRoundtable(client, command, input) {
       round.reviews.filter((r) => r.verdict === verdict).map((r) => r.agent),
     ]),
   );
+  const pending = round.automatic
+    ?.filter((s) => ["queued", "running"].includes(s.status))
+    .map((s) => s.agent);
   return {
     project,
     ...round,
+    ...(pending ? { automaticPending: pending } : {}),
     byVerdict,
-    waitingOn: round.phase === "open" ? missing : [],
+    waitingOn: round.phase === "open"
+      ? missing.filter((name) => !round.automatic?.some(
+          (s) => s.agent === name && ["failed", "held"].includes(s.status),
+        ))
+      : [],
     unanswered: missing,
     guidance,
   };

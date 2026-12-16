@@ -18,6 +18,12 @@
   padding: 14px;
   border: 1px solid var(--line);
 }
+.roundtable .rt-model {
+  display: block;
+}
+.roundtable fieldset + .board-byline {
+  margin-top: 12px;
+}
 .roundtable .board-check {
   align-items: center;
   margin: 0;
@@ -76,6 +82,12 @@
 .rt-progress .rt-plan {
   color: var(--green);
 }
+.rt-automatic {
+  list-style: none;
+  margin: 0 0 12px;
+  padding: 0;
+  line-height: 1.6;
+}
 .rt-views {
   padding: 0;
   margin: 14px 0;
@@ -121,6 +133,30 @@
   font-weight: 600;
   text-decoration: underline;
   text-underline-offset: 4px;
+}
+@media (forced-colors: active) {
+  .roundtable {
+    color: CanvasText;
+    background: Canvas;
+    --bg: Canvas;
+    --surface: Canvas;
+    --raised: Canvas;
+    --line: CanvasText;
+    --text: CanvasText;
+    --muted: CanvasText;
+    --amber: CanvasText;
+    --green: CanvasText;
+    --orange: CanvasText;
+  }
+  .roundtable button,
+  .roundtable .button {
+    color: ButtonText;
+    background: ButtonFace;
+    border: 1px solid ButtonText;
+  }
+  .roundtable :focus-visible {
+    outline-color: Highlight;
+  }
 }
 @media (max-width: 600px) {
   .rt-review > summary {
