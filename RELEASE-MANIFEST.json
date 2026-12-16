@@ -1,8 +1,8 @@
 {
   "format": 1,
-  "sourceCommit": "c51801ed1b83247a33695aa6ca532936b9cf1fa9",
-  "basePublicCommit": "b8ef52e6447b88bddccef6f8cd17e719338f5bda",
-  "publication": "v0.12.0",
+  "sourceCommit": "627707df4f2e28202d7b98f181d1f45be4545390",
+  "basePublicCommit": "40de35eced6dd2d33cdb6f6414f7442546090ce5",
+  "publication": "v0.12.1",
   "license": "MIT",
   "includesGitHistory": false,
   "files": [
@@ -12,7 +12,7 @@
     },
     {
       "path": "CHANGELOG.md",
-      "sha256": "d543e7fa89417ca8e6797c69928f0a2d34e278333b05f0196d556dc6f64d1dea"
+      "sha256": "785d47e300bdb8320a1c275d4c2d7e7b2bf2b32a54a2fcf43b63e7d107bf0b57"
     },
     {
       "path": "CONTRIBUTING.md",
@@ -40,7 +40,7 @@
     },
     {
       "path": "docs/TEAM_BOARD.md",
-      "sha256": "fd55fb4f81abddb190946b3473bfe6e2bd17a44e4a1d325657fb45d2d660f26d"
+      "sha256": "29b299278061109ba6f40ccc37a66b6e5460c6a23930451d5af16af2ddfed4ae"
     },
     {
       "path": "docs/TEAM_DISPATCH.md",
@@ -104,11 +104,11 @@
     },
     {
       "path": "package-lock.json",
-      "sha256": "a7d40b75c6c6cf87c1a11be361f0cafbbbaf77f0fa63d45176ac910fcb110da2"
+      "sha256": "fc208779dce81d4789eb838c3cb42009a00ba83f2d5419894c7f99b52bb1bc25"
     },
     {
       "path": "package.json",
-      "sha256": "f40c17a8ef62e86172157e2840bcbeac1579f1da6402d0c1996ee7c38ad65016"
+      "sha256": "1f1be0270df16d52a60a5752ac04abe62de259403a31c1653a5b7ebed1503a02"
     },
     {
       "path": "scripts/agent-args.mjs",
@@ -128,7 +128,7 @@
     },
     {
       "path": "scripts/board-client.mjs",
-      "sha256": "2517ca4db38f274b3642cafd62b563215737d9a9f36516646f84a448c9083243"
+      "sha256": "3ad45d76d4bb7a056109d0fa4e129b19d4b8bcf9a022d7f57fea8c6aace0d87d"
     },
     {
       "path": "scripts/board-context.mjs",
@@ -272,7 +272,7 @@
     },
     {
       "path": "server/board.mjs",
-      "sha256": "3d8fdd409cdf9d2954fa71f1bc631de9d30f3c43662c5466179307d83ca55268"
+      "sha256": "2a3ae582edaa02c13d3ab745d74bf5d5a8c02a768c344c5523aef133dd22fbd6"
     },
     {
       "path": "server/config.mjs",
@@ -512,7 +512,7 @@
     },
     {
       "path": "src/api.ts",
-      "sha256": "18d589d805745ff0c76e4f1a4bb069c60f1650d0206d5192ce4ffef884759f51"
+      "sha256": "5d28c9db03004fb3aadf134c2f0ae3d152717792fb7d758733c5c4a37522c20b"
     },
     {
       "path": "src/assignmentTypes.ts",
@@ -657,6 +657,10 @@
     {
       "path": "tests/board-api.test.mjs",
       "sha256": "477e118f72ab05fd75ac72ff0f39cbe3216cefceefe0437c6117849c0cb89473"
+    },
+    {
+      "path": "tests/board-compat.test.mjs",
+      "sha256": "f12b0ca61d7a2c51e9fb8fc20db1443196b1d9e160be20ee3546a6ba3785ff05"
     },
     {
       "path": "tests/board-context.test.mjs",

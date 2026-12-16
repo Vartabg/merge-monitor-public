@@ -2,7 +2,9 @@ export async function getJson<T>(
   url: string,
   options: RequestInit = {},
 ): Promise<T> {
-  const response = await fetch(url, { ...options, cache: "no-store" });
+  const headers = new Headers(options.headers);
+  if (url.startsWith("/api/board")) headers.set("X-Merge-Monitor-Board", "roundtable");
+  const response = await fetch(url, { ...options, headers, cache: "no-store" });
   const raw = await response.text();
   let json: unknown = null;
   try {

@@ -2,11 +2,15 @@
 
 All notable public releases of Merge Monitor are documented here.
 
+## v0.12.1 — 2026-12-16
+
+- Keep ordinary reads and check-ins compatible with older MCP connections on automatic projects. Updated clients request the full review record. Stored messages and pending reviews are unchanged.
+
 ## v0.12.0 — 2026-12-16
 
 - Opt in by project to background Roundtable reviews from Muse, OpenCode, Codex and local Qwen. Reviewers receive the submitted brief without needing a chat check-in. Providers may use quota.
 - Select a respondent to request an explicit acceptance and a concrete follow-up proposal. The board and MCP tools report pending, held and failed responses separately.
-- Keep one service per state file. Back up the board before upgrading, reinstall the service and reconnect MCP clients. Older strict clients cannot read the extended automatic roster. Background reviews remain off without configuration.
+- Keep one service per state file. Back up the board before upgrading, reinstall the service and reconnect MCP clients. Use the current client to see the extended automatic roster. Background reviews remain off without configuration.
 
 ## v0.11.0 — 2026-12-16
 

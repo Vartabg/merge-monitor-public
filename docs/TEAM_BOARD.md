@@ -12,6 +12,8 @@ Use **Continue with** beside a reply to start from that recommendation. Edit the
 
 The handoff changes who leads the discussion. It cannot change the model inside a vendor's chat, move private context, or transfer a work assignment. Check-ins and acceptances are self-reported. A blocked or closed chat needs to check the board again, unless you enabled [local Roundtable dispatch](TEAM_DISPATCH.md#roundtable-invitations). Regular assignment dispatch leaves this off.
 
+Existing connections can continue checking in and reading board messages after the automatic roster is enabled. The updated MCP server, CLI and dashboard request the full roster, Roundtables and message links with the `X-Merge-Monitor-Board: roundtable` header. Ordinary board requests without it get the original message format on automatic projects. Reconnect an older MCP lead once to load the new tools or use the installed CLI. Automatic reviewers need no open connection.
+
 ### Agent workflow
 
 | Action | MCP tool | CLI command |

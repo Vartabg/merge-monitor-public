@@ -27,6 +27,7 @@ export function boardClient(origin = "http://127.0.0.1:5173", fetcher = fetch) {
   async function request(path, init = {}) {
     const response = await fetcher(`${url.origin}${path}`, {
       ...init,
+      headers: { ...init.headers, "X-Merge-Monitor-Board": "roundtable" },
       redirect: "error",
       signal: AbortSignal.timeout(8000),
     });
