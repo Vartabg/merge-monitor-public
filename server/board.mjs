@@ -328,6 +328,20 @@ export async function createBoardStore(
     },
   };
 }
+// Clients connected before automatic reviews validate a closed schema. Project
+// the cloned report only. Keep all messages and server-side action checks intact.
+function boardFormat(req, report) {
+  if (req.headers["x-merge-monitor-board"] === "roundtable") return report;
+  if (!report.automaticReviewers && !report.room.roundtables?.some(r => r.automatic))
+    return report;
+  delete report.automaticReviewers;
+  delete report.automaticModels;
+  delete report.interactiveAliases;
+  delete report.room.roundtables;
+  for (const message of report.room.messages) delete message.roundtableId;
+  return report;
+}
+
 export async function boardRequest(
   path,
   req,
@@ -342,7 +356,7 @@ export async function boardRequest(
       "project",
     );
     monitor.repo(project);
-    return board.view(project);
+    return boardFormat(req, board.view(project));
   }
   const command = path.slice("/api/board/".length);
   if (!requests[command]) fail("Unknown board action.", 404);
@@ -365,5 +379,6 @@ export async function boardRequest(
             .flatMap((a) => [a.owner, a.reviewer]),
         )
       : undefined;
-  return board.command(command, value, { protectedAgents });
+  const report = await board.command(command, value, { protectedAgents });
+  return Object.hasOwn(roundtableCommands, command) ? report : boardFormat(req, report);
 }
