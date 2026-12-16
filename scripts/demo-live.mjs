@@ -248,6 +248,23 @@ async function seedDemoWorkspace(service, repoDir) {
     });
   }
 
+  const roundId = randomUUID();
+  await service.board.command("roundtable-start", {
+    project, roundId, agent: "claude-builder",
+    question: "How many times should we retry a failed webhook?",
+    plan: "Try delivery five times before alerting support. Preserve the same billing key on every attempt."
+  });
+  await service.board.command("roundtable-review", {
+    project, roundId, agent: "codex-reviewer", verdict: "revise",
+    rationale: "Five attempts can keep a busy merchant waiting. Three would give support an earlier signal.",
+    recommendation: "Alert support after the third failed attempt."
+  });
+  await service.board.command("roundtable-review", {
+    project, roundId, agent: "opencode-tests", verdict: "block",
+    rationale: "The current retry loop drops the key on attempt three. Either retry count could bill a customer twice.",
+    recommendation: "Prove the billing key survives every retry before changing the limit."
+  });
+
   // 5. Seed Assignments (?view=team) using exact canonical fields and valid transitions.
   const retryAssignment = await service.assignments.create({
     title: "Harden webhook retry backoff",

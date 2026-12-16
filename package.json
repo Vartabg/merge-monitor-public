@@ -2,7 +2,7 @@
   "name": "merge-monitor",
   "description": "Local loopback workspace for parallel coding agents to share goals, decisions, evidence-backed handoffs, and Git worktree overlap checks.",
   "private": true,
-  "version": "0.10.1",
+  "version": "0.11.0",
   "type": "module",
   "scripts": {
     "dev": "node server/index.mjs --dev",
@@ -14,7 +14,7 @@
     "lint": "eslint src tests server scripts orchestrator.mjs *.config.ts *.config.mjs",
     "generate:api": "node scripts/generate-api.mjs",
     "test": "vitest run",
-    "test:a11y": "npm run build && vitest run tests/dashboard.a11y.test.tsx tests/team-desk.a11y.test.tsx",
+    "test:a11y": "npm run build && vitest run tests/dashboard.a11y.test.tsx tests/team-desk.a11y.test.tsx tests/roundtable-ui.test.tsx",
     "verify": "npm run generate:api && npm run lint && npm run test && npm run build",
     "security:deps": "npm audit --audit-level=low",
     "verify:release": "npm run verify && npm run security:deps",

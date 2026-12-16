@@ -93,7 +93,21 @@ export function BoardMessageCard({
               ? "Awaiting acknowledgment"
               : "Shared with the project"}
       </p>
-      {!m.resolvedAt && (
+      {m.roundtableId && (
+        <a
+          href={"#round-" + m.roundtableId}
+          className="rt-pick rt-link"
+          onClick={() => {
+            const panel = document
+              .getElementById("round-" + m.roundtableId)
+              ?.closest("details");
+            if (panel) panel.open = true;
+          }}
+        >
+          View Roundtable
+        </a>
+      )}
+      {!m.resolvedAt && !(m.roundtableId && m.attention === "action") && (
         <div className="board-actions">
           <button
             type="button"

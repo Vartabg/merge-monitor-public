@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import type { FormEvent } from "react";
 import { getJson, postJson } from "./api";
 import { AppHeader } from "./AppHeader";
+import { Roundtable } from "./Roundtable";
 import { BoardComposer } from "./BoardComposer";
 import { BoardGoal } from "./BoardGoal";
 import type { GoalDraft } from "./BoardGoal";
@@ -212,6 +213,10 @@ function ProjectBoard({ project }: { project: string }) {
             ? `Cleared ${removed} check-in${removed === 1 ? "" : "s"}.`
             : "No check-ins were eligible to clear (open requests or active assignments remain).",
         );
+      } else if (command === "roundtable-start") {
+        setNotice("Roundtable invitations sent to the project board.");
+      } else if (command === "roundtable-choose") {
+        setNotice("Next step saved. Check the Roundtable for handoff status.");
       } else {
         setNotice("Saved to the shared board.");
       }
@@ -375,6 +380,7 @@ function ProjectBoard({ project }: { project: string }) {
             }
             onCancel={closeGoal}
           />
+          <Roundtable room={room} stale={stale} disabled={disabled} act={act} />
           <section
             className="board-attention"
             aria-labelledby="attention-heading"

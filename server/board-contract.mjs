@@ -1,3 +1,7 @@
+import {
+  roundtableCommands,
+  roundtableSchemas,
+} from "./roundtable-contract.mjs";
 const text = (maxLength, minLength = 0) => ({
   type: "string",
   minLength,
@@ -80,17 +84,20 @@ export const boardSchemas = {
       resolvedAt: text(40),
       resolvedBy: text(80),
     },
-    { attention, resolutionNote: text(300), finding },
+    { attention, resolutionNote: text(300), finding, roundtableId: uuid },
   ),
-  BoardRoom: object({
-    project: id,
-    goal: text(1200),
-    goalBy: text(80),
-    goalAt: text(40),
-    revision: sequence,
-    members: list(ref("BoardMember"), 100),
-    messages: list(ref("BoardMessage"), 1000),
-  }),
+  BoardRoom: object(
+    {
+      project: id,
+      goal: text(1200),
+      goalBy: text(80),
+      goalAt: text(40),
+      revision: sequence,
+      members: list(ref("BoardMember"), 100),
+      messages: list(ref("BoardMessage"), 1000),
+    },
+    { roundtables: list(ref("Roundtable"), 1000) },
+  ),
   BoardState: object({
     version: { const: 1, type: "integer" },
     rooms: list(ref("BoardRoom"), 100),
@@ -103,6 +110,7 @@ export const boardSchemas = {
     staleAfterHours: { type: "number", exclusiveMinimum: 0 },
     staleAgents: list(id, 100),
   }),
+  ...roundtableSchemas({ object, text, id, uuid, list, ref }),
 };
 const response = (name) => ({
   description: name,
@@ -149,6 +157,7 @@ export const boardPaths = {
       "resolve-fyi": "BoardResolveFyi",
       goal: "BoardGoal",
       "prune-members": "BoardPruneMembers",
+      ...roundtableCommands,
     }).map(([path, schema]) => [
       `/api/board/${path}`,
       { post: operation(schema) },

@@ -1,3 +1,4 @@
+import { dispatchRoundtables } from "./roundtable-dispatch.mjs";
 import { execFile } from "node:child_process";
 import { createHash } from "node:crypto";
 import { constants } from "node:fs";
@@ -123,6 +124,8 @@ export function validateConfig(value) {
     for (const key of ["boardAgent", "project", "harness", "cwd"])
       if (typeof agent[key] !== "string" || !agent[key]) throw new Error(`Dispatch agent needs a non-empty ${key}.`);
     if (!NAME.test(agent.boardAgent) || !NAME.test(agent.project)) throw new Error("Dispatch names are invalid.");
+    if (agent.roundtables !== undefined && typeof agent.roundtables !== "boolean")
+      throw new Error("Use true or false for roundtables.");
     if (!HARNESSES.includes(agent.harness)) throw new Error(`Unknown harness: ${agent.harness}`);
     if (
       !agent.cwd.startsWith("/") ||
@@ -779,6 +782,11 @@ export async function runDispatch({ configPath, origin = "http://127.0.0.1:5173"
         woke++;
         log(`[dispatch] woke ${wake.agent.boardAgent} (${wake.agent.harness}) for ${wake.role} ${wake.assignment.id}.`);
       }
+      await dispatchRoundtables({
+        config, board, state, save: () => saveState(statePath, state), open, log, dryRun, signal,
+        remaining: config.maxWakesPerCycle - woke,
+        held: agent => diskErrorAgents.has(`${agent.project}:${agent.boardAgent}`) || lowDiskProjects.has(agent.project)
+      });
       if (once || signal?.aborted) break;
       await new Promise((resolveSleep) => {
         if (signal?.aborted) { resolveSleep(); return; }
