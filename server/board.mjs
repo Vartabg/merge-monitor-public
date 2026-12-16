@@ -2,6 +2,8 @@ import { privateStateFile } from "./private-state-file.mjs";
 import { randomUUID } from "node:crypto";
 import Ajv from "ajv/dist/2020.js";
 import { boardSchemas } from "./board-contract.mjs";
+import { roundtableCommands } from "./roundtable-contract.mjs";
+import { changeRoundtable, checkRoundtableCapacity, roundtableParticipants } from "./roundtable.mjs";
 const ajv = new Ajv({ strict: false });
 const validators = Object.fromEntries(
   Object.entries(boardSchemas).map(([key, schema]) => [
@@ -26,6 +28,7 @@ const empty = (project) => ({
   messages: [],
 });
 const requests = {
+  ...roundtableCommands,
   read: "BoardRead",
   "check-in": "BoardCheckIn",
   post: "BoardPost",
@@ -154,7 +157,7 @@ export async function createBoardStore(
         room.messages.filter((m) => !m.resolvedAt && m.to).map((m) => m.to),
       );
       const staleSet = new Set(staleAgents(room, at, staleAfterHours));
-      const protectedSet = new Set(options.protectedAgents || []);
+      const protectedSet = new Set([...(options.protectedAgents || []), ...roundtableParticipants(room)]);
       room.members = room.members.filter((m) => {
         if (
           m.agent === "human" ||
@@ -183,6 +186,8 @@ export async function createBoardStore(
         revision: room.revision + 1,
       });
     }
+    if (Object.hasOwn(roundtableCommands, command))
+      changeRoundtable(room, command, value, at, before.staleAgents);
     if (command === "post") {
       if (!value.text.trim()) fail("Write a message.");
       if (
@@ -240,6 +245,8 @@ export async function createBoardStore(
           fail("Only the addressed agent can acknowledge this message.", 403);
         message.acknowledgedAt ||= at;
       } else {
+        if (message.roundtableId && message.attention === "action" && !message.resolvedAt)
+          fail("Use Roundtable to submit a review, choose a lead or accept the handoff.", 409);
         if (![message.agent, message.to].includes(value.agent))
           fail("Only the sender or recipient can resolve this message.", 403);
         if (
@@ -283,6 +290,7 @@ export async function createBoardStore(
           resolutionNote: value.note,
         });
     }
+    checkRoundtableCapacity(room);
     validate("BoardState", next);
     await file.save(next);
     state = next;
@@ -323,7 +331,7 @@ export async function boardRequest(
     req,
     Object.keys(boardSchemas[requests[command]].properties),
     // A bulk FYI resolution can list up to 1,000 message IDs.
-    command === "resolve-fyi" ? 65536 : 16384,
+    command === "resolve-fyi" || command === "roundtable-start" ? 65536 : 16384,
   );
   monitor.repo(value.project);
   const protectedAgents =

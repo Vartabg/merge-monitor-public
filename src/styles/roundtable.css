@@ -1,0 +1,145 @@
+.roundtable {
+  margin: 28px 0;
+  overflow-wrap: anywhere;
+}
+.roundtable .board-section-head {
+  margin-bottom: 12px;
+}
+.roundtable > p {
+  color: var(--muted);
+  margin: 0;
+  max-width: 66ch;
+}
+.roundtable .board-compose {
+  margin: 16px 0;
+}
+.roundtable fieldset {
+  min-width: 0;
+  padding: 14px;
+  border: 1px solid var(--line);
+}
+.roundtable .board-check {
+  align-items: center;
+  margin: 0;
+  font-weight: 500;
+}
+.roundtable .board-check input {
+  margin: 0;
+}
+.rt-review {
+  border-block-start: 1px solid var(--line);
+  background: var(--surface);
+}
+.rt-review > summary {
+  cursor: pointer;
+  padding: 18px 20px;
+  font-weight: 650;
+  font-size: 18px;
+  scroll-margin: 18px;
+}
+.rt-review > summary::marker {
+  color: var(--green);
+}
+.rt-review > summary:focus-visible {
+  outline-offset: -4px;
+}
+.rt-tally {
+  float: right;
+  color: var(--green);
+  font-size: 15px;
+  line-height: 1.85;
+  margin-left: 12px;
+}
+.rt-review > summary::after {
+  content: "";
+  display: block;
+  clear: both;
+}
+.rt-body {
+  padding: 0 22px 22px;
+}
+.rt-body p {
+  margin: 0 0 8px;
+}
+.rt-plan,
+.rt-reason,
+.rt-recommendation {
+  white-space: pre-wrap;
+}
+.rt-plan {
+  font-size: 16px;
+}
+.rt-progress {
+  color: var(--muted);
+  font-size: 14px;
+}
+.rt-progress .rt-plan {
+  color: var(--green);
+}
+.rt-views {
+  padding: 0;
+  margin: 14px 0;
+  list-style: none;
+}
+.rt-views li {
+  display: grid;
+  grid-template-columns: minmax(130px, 25%) minmax(0, 1fr);
+  gap: 20px;
+  border-top: 1px solid var(--line);
+  padding: 18px 0 6px;
+}
+.rt-verdict {
+  display: block;
+  font-weight: 600;
+}
+.rt-revise {
+  color: var(--amber);
+}
+.rt-support {
+  color: var(--green);
+}
+.rt-block {
+  color: var(--orange);
+}
+.rt-recommendation {
+  font-weight: 600;
+  font-size: 16px;
+}
+.rt-reason {
+  color: var(--muted);
+}
+.rt-link {
+  display: inline-flex;
+  align-items: center;
+}
+.rt-pick {
+  background: none;
+  min-height: 44px;
+  padding: 4px 0;
+  border: 0;
+  color: var(--green);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+@media (max-width: 600px) {
+  .rt-review > summary {
+    padding: 14px;
+  }
+  .rt-body {
+    padding: 0 14px 14px;
+  }
+  .rt-views li {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+  .rt-verdict {
+    display: inline;
+    margin-left: 10px;
+  }
+  .rt-tally {
+    float: none;
+    display: block;
+    margin: 0;
+  }
+}

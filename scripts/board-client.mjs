@@ -1,3 +1,5 @@
+import { runRoundtable } from "./roundtable.mjs";
+import { roundtableCommands } from "../server/roundtable-contract.mjs";
 import { messageDetail, mutationReceipt } from "./board-context.mjs";
 import { agentContext, searchSavedDecisions } from "./agent-context.mjs";
 import { randomUUID } from "node:crypto";
@@ -63,6 +65,9 @@ export function boardClient(origin = "http://127.0.0.1:5173", fetcher = fetch) {
 export async function runBoard(args, fetcher = fetch) {
   const [command, ...rest] = args;
   const commands = [
+    ...Object.keys(roundtableCommands),
+    "roundtable-show",
+    "roundtable-inbox",
     "brief",
     "context",
     "decisions",
@@ -78,10 +83,10 @@ export async function runBoard(args, fetcher = fetch) {
   ];
   if (!commands.includes(command))
     throw new Error(
-      "Use: board context|decisions|message|brief|view|check-in|post|ack|resolve|goal|prune-members|wait --project ID [--agent NAME] [--input FILE] [--origin http://127.0.0.1:5173]. Decisions requires --query WORDS. Prune-members accepts --include-stale. Wait accepts --after SEQUENCE --seconds 1..60.",
+      "Use: board context|decisions|message|brief|view|check-in|post|ack|resolve|goal|prune-members|wait|roundtable-start|roundtable-review|roundtable-inbox|roundtable-show|roundtable-choose|roundtable-accept --project ID [--agent NAME] [--input FILE] [--origin http://127.0.0.1:5173]. Decisions requires --query WORDS. Prune-members accepts --include-stale. Wait accepts --after SEQUENCE --seconds 1..60.",
     );
   const options = {};
-  for (let i = 0; i < rest.length; ) {
+  for (let i = 0; i < rest.length;) {
     if (rest[i] === "--include-stale") {
       if (options["--include-stale"] !== undefined)
         throw new Error("Provide each supported option once, with a value.");
@@ -95,6 +100,7 @@ export async function runBoard(args, fetcher = fetch) {
         "--agent",
         "--input",
         "--origin",
+        "--round-id",
         "--after",
         "--seconds",
         "--query",
@@ -116,19 +122,34 @@ export async function runBoard(args, fetcher = fetch) {
     : {};
   if (options["--project"]) input.project = options["--project"];
   if (options["--agent"]) input.agent = options["--agent"];
+  if (options["--after"] && command === "roundtable-inbox")
+    throw new Error("Use --seconds to wait for a Roundtable invitation.");
+  if (options["--round-id"]) {
+    if (!command.startsWith("roundtable-"))
+      throw new Error("--round-id requires a Roundtable command.");
+    input.roundId = options["--round-id"];
+  }
   if (options["--include-stale"] === true) input.includeStale = true;
   if (
     !input.project ||
-    (!["view", "decisions"].includes(command) && !input.agent)
+    (!["view", "decisions", "roundtable-show"].includes(command) &&
+      !input.agent)
   )
     throw new Error(
       "Supply a project and a unique agent name (view needs only a project).",
     );
   if (
-    command !== "wait" &&
+    !["wait", "roundtable-show", "roundtable-inbox"].includes(command) &&
     (options["--after"] !== undefined || options["--seconds"] !== undefined)
   )
-    throw new Error("--after and --seconds are only used with wait.");
+    throw new Error(
+      "Use --after and --seconds with wait or a Roundtable read.",
+    );
+  if (command.startsWith("roundtable-")) {
+    if (options["--after"]) input.afterRevision = Number(options["--after"]);
+    if (options["--seconds"]) input.waitSeconds = Number(options["--seconds"]);
+    return runRoundtable(client, command, input);
+  }
   if (command === "context") {
     const report = await client("view", { project: input.project });
     return agentContext(

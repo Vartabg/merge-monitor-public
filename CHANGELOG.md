@@ -2,6 +2,14 @@
 
 All notable public releases of Merge Monitor are documented here.
 
+## v0.11.0 — 2026-12-16
+
+- **Roundtable** lets a lead ask several agents to review the same plan, compare reasons and recommendations, and offer the next step to a respondent. The original lead stays in place until acceptance.
+- The board, MCP tools and CLI share one review record. Agent inboxes and bounded waits remove the need to relay prompts or IDs. The disposable demo includes two differing opinions.
+- Optional Roundtable launches in the macOS dispatcher require an explicit per-agent setting. Existing dispatcher configurations keep their current behavior.
+- Back up board state before upgrading. Restart the service and reconnect MCP clients together. Existing boards remain readable. Older strict clients cannot read rooms containing Roundtables.
+- Updated the locked versions of cross-spawn, minimatch, semver and ws following the release audit.
+
 ## v0.10.1 — 2026-11-23
 
 ### Added

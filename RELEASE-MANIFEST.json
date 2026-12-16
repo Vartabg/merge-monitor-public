@@ -1,7 +1,8 @@
 {
   "format": 1,
-  "sourceCommit": "b8b078864a0a712daf73ac4e912b366ac8da7887",
-  "publication": "unpublished-candidate",
+  "sourceCommit": "549870bfa1aeaca6256b463b7aa9683ed3971f2e",
+  "basePublicCommit": "b7fe50a723a831dd15dff0a010f001f8b3dc139e",
+  "publication": "v0.11.0",
   "license": "MIT",
   "includesGitHistory": false,
   "files": [
@@ -11,7 +12,7 @@
     },
     {
       "path": "CHANGELOG.md",
-      "sha256": "832a8be86b37d605891cec03053693b4622d6e95ee6c791218a9a92cfc29963a"
+      "sha256": "28a5dcc4bccf2bec4484bc394be32ae41ef1462aa35b8f74f6fa4fbef5f63048"
     },
     {
       "path": "CONTRIBUTING.md",
@@ -30,12 +31,16 @@
       "sha256": "493cbdd669a0da2236ae075b27b7620ee1ab71af9ed49e70c39f1335ead7e250"
     },
     {
+      "path": "docs/assets/roundtable.png",
+      "sha256": "a29b1290656fbd0f5811c76ae6a0d9d881e69b2944be660957ec69116a905702"
+    },
+    {
       "path": "docs/assets/team-desk.png",
       "sha256": "b40fad035c3875d7db45ce55623697c8502e9d82be01bd239e6d705942bc3f33"
     },
     {
       "path": "docs/openapi.json",
-      "sha256": "25b4b3e168888504acf2b2a58bd90fa3b799eb4f7d1ab76875bdb86a840898cc"
+      "sha256": "f3485c4a8d6521d92d5108d778b373372ed32b085b641ee8626faf64ae3bd791"
     },
     {
       "path": "docs/public-release/CONTRIBUTING.md",
@@ -47,7 +52,7 @@
     },
     {
       "path": "docs/public-release/README.md",
-      "sha256": "158c5ef5c558ac00a7bf239c92dc7207738ce205d2bd684b2f8312e1b941fc3b"
+      "sha256": "2c65a33a576ed61182627b45d914f7b17010356998d55f158174d4930110bac5"
     },
     {
       "path": "docs/public-release/SECURITY.md",
@@ -59,11 +64,11 @@
     },
     {
       "path": "docs/TEAM_BOARD.md",
-      "sha256": "08338761e1f1fb1115c7fefabcb885c9eefc2734d0bfab1e817d147ffa1b8abc"
+      "sha256": "34e0080da5b445364088cea9d3b2ef608b113bd6351652e8eee544c6fc6eb242"
     },
     {
       "path": "docs/TEAM_DISPATCH.md",
-      "sha256": "d5db3a887dde0e50283b33181d6ed2e2ecd402b41574b9266fad9bacbe08582b"
+      "sha256": "c8b78b4e31018f36f2a671068b189f17dd5d5cd216ca02838520222c6c877159"
     },
     {
       "path": "docs/TEAM_WORKERS.md",
@@ -91,15 +96,15 @@
     },
     {
       "path": "package-lock.json",
-      "sha256": "804fd0095a0edeac9ee36dcfe46fc70a8ff99274fb3be306425fc80fbab62b71"
+      "sha256": "83f46345a7c467d044fb6e4f85d62e6be1c853b9865834b29d3bccf21de48c52"
     },
     {
       "path": "package.json",
-      "sha256": "75b933aaa86655300d2917fdf72160df251e0454bf6cd7a317d25d4cd1af1aa0"
+      "sha256": "ee69c0ea26cc4ba64088f72a8215bec32c86318c3dfef50c85299cc6430fe5c8"
     },
     {
       "path": "README.md",
-      "sha256": "158c5ef5c558ac00a7bf239c92dc7207738ce205d2bd684b2f8312e1b941fc3b"
+      "sha256": "2c65a33a576ed61182627b45d914f7b17010356998d55f158174d4930110bac5"
     },
     {
       "path": "scripts/agent-args.mjs",
@@ -119,15 +124,15 @@
     },
     {
       "path": "scripts/board-client.mjs",
-      "sha256": "a3b1805971c51cb230ec32acf1dd6c1646c7350a071918c0e25f1f5cbc2d0f4d"
+      "sha256": "2517ca4db38f274b3642cafd62b563215737d9a9f36516646f84a448c9083243"
     },
     {
       "path": "scripts/board-context.mjs",
-      "sha256": "4d2a7849b876d0d52b9512a138b591816ddb3104b0fc0173608c24f128db6347"
+      "sha256": "38d3b0a8a71e58074142c5d131037d73193bdea84ac78b2db7db83fec20f6987"
     },
     {
       "path": "scripts/board-mcp.mjs",
-      "sha256": "ee0ce19642c6e4a24d106a8a799b764a952bc56c618ff6b2f02e7e96c4376084"
+      "sha256": "810be37614b98d95aafe9d78a9e2d30b803545de74c418f3bb2caffbd8c37439"
     },
     {
       "path": "scripts/build-artifacts.mjs",
@@ -151,11 +156,11 @@
     },
     {
       "path": "scripts/demo-live.mjs",
-      "sha256": "0fdab238aad3c179f0d25e5a47ba1e59853c6c975cf8560446305283c86e179c"
+      "sha256": "66fbd19da9ef902f32428387248fcf4f8d0194983e9b5195623c3350b896f471"
     },
     {
       "path": "scripts/dispatch.mjs",
-      "sha256": "3d365be33ca3742fc4a0eb44d6eb136579c003218cc89bc01db098a2b17d164c"
+      "sha256": "f9d45363d2a7211f535ccc355930c5113a7708532901897a8f6ef20de7c808f4"
     },
     {
       "path": "scripts/export-public.mjs",
@@ -172,6 +177,14 @@
     {
       "path": "scripts/project-identity.mjs",
       "sha256": "d11e3d81b0350602706a2dfcecb56dae009b05299358ef0685170be538f9e6aa"
+    },
+    {
+      "path": "scripts/roundtable-dispatch.mjs",
+      "sha256": "c35e21215931dcd14ad6a3b39405e0ea8f0fca3e6fe7d20e99243861b2ab2a22"
+    },
+    {
+      "path": "scripts/roundtable.mjs",
+      "sha256": "1c237763b6b4b0438729eb8db0c5ca7b72f7d8d472ee394ab9444c10a97905a0"
     },
     {
       "path": "scripts/service-env.mjs",
@@ -243,11 +256,11 @@
     },
     {
       "path": "server/board-contract.mjs",
-      "sha256": "6e04b91d241ed401df70982c7fbf2bf687dd2bc16fe7d1a4683fca9c15e07b5d"
+      "sha256": "6b39b0916f57f5ee2da0889b4cb2237a3487659f4a07234dc4b70f4450b790e9"
     },
     {
       "path": "server/board.mjs",
-      "sha256": "639d8693ad4781e9e18ed00f596fda1fffa594738f49cd7ec2ad313242c5c2b6"
+      "sha256": "e7f08406543b0bbdcf8ae88add849ccc91452344e5e207061026412b4ec99860"
     },
     {
       "path": "server/config.mjs",
@@ -306,6 +319,14 @@
       "sha256": "ab0b6bd1e193c680f72afdb1e771854cb33aaf92c2338d51ac3785ab968e1645"
     },
     {
+      "path": "server/roundtable-contract.mjs",
+      "sha256": "23ca030d6b1558afd3bbb09e3c689f4b30f601272ccb4404f8e90bb8f6c3d22c"
+    },
+    {
+      "path": "server/roundtable.mjs",
+      "sha256": "3b7670360aac66dbf91adc060cc72f72f3897c01d8750ecc6f21e52fe9b8caa5"
+    },
+    {
       "path": "server/service.mjs",
       "sha256": "7c72a651fafa6f893939bf6628e0721f0bc6db93e974bf474ff8c47eb9535515"
     },
@@ -351,7 +372,7 @@
     },
     {
       "path": "src/api.generated.ts",
-      "sha256": "87d8f6e93c1f3313847bc2e260c7b3004cb126eb5f0c1024096b8967e22231be"
+      "sha256": "00775c96b716de81ed5859721bd99fa4d5b3deb2947d2968327702ad17019306"
     },
     {
       "path": "src/api.ts",
@@ -391,7 +412,7 @@
     },
     {
       "path": "src/Board.tsx",
-      "sha256": "bb7f06d31ac76d1eec6b383b74da0f9236f13712fdd3a30e060d684836c3296e"
+      "sha256": "f84ba44bdef04c1f4785149766911116e91a146e27830d481fd846c0ed2fce94"
     },
     {
       "path": "src/BoardComposer.tsx",
@@ -411,7 +432,7 @@
     },
     {
       "path": "src/BoardMessageCard.tsx",
-      "sha256": "af6d042b2ab6340847056458d0ea8046d2c6ecc03ba8f340ecc4804a3cb75cd6"
+      "sha256": "de4d48b20397c363072a9c718b30ac41f9904c79c2e1f9dbcc653a693c5f3e2f"
     },
     {
       "path": "src/BranchDetails.tsx",
@@ -466,6 +487,18 @@
       "sha256": "a32679115ee159eff3ff8d20f83c21bcaad46fb373cce316ba074c5cca569767"
     },
     {
+      "path": "src/Roundtable.tsx",
+      "sha256": "bdc930a2268e21dc41f09a70b63e94f5a60ca0012de11980a879d1489b0e5d17"
+    },
+    {
+      "path": "src/RoundtableChoice.tsx",
+      "sha256": "e24fcda221e517320ed24a634e6dd0b8dd6d16784ee4ff7a03a3fb41155c1d2d"
+    },
+    {
+      "path": "src/RoundtableForm.tsx",
+      "sha256": "f77488019c58293394d89c4e52f6fff6220e690ff1d23e12f74cc349f46d3a2e"
+    },
+    {
       "path": "src/SendMessageStep.tsx",
       "sha256": "82b4d5938de2cdf0af4a4ce9d84da861033c35161a254f7451e5719034e00742"
     },
@@ -496,6 +529,10 @@
     {
       "path": "src/styles/project-report.css",
       "sha256": "bb40a3dab77da45bdd1047fd3101ce2ba40b3b3319bb354a880cc907b57f52bd"
+    },
+    {
+      "path": "src/styles/roundtable.css",
+      "sha256": "7b2e3445ce6ede0e7ec879b01ade6429509afbb6878e17cdc8fcbac8ec884c84"
     },
     {
       "path": "src/styles/task-picker.css",
@@ -704,6 +741,26 @@
     {
       "path": "tests/review-hardening-ui.test.tsx",
       "sha256": "dbf45ec0fb6ff158916545120625fa37785c949f00301aba2ce4bf5e4c54bb3b"
+    },
+    {
+      "path": "tests/roundtable-api.test.mjs",
+      "sha256": "9a8179020ab9577b048fa54e2bfeff2d33db4538bc99b507c6ab55d6acf80f29"
+    },
+    {
+      "path": "tests/roundtable-dispatch.test.mjs",
+      "sha256": "d7cb53620bb81e0eac3f9cdedbc316f8b45e17458515460215ce3d5527b69624"
+    },
+    {
+      "path": "tests/roundtable-run.test.mjs",
+      "sha256": "684bc02812d37a8b476d2ab1508a7a00bc6a33ba3e8f5973682c1b906649db91"
+    },
+    {
+      "path": "tests/roundtable-ui.test.tsx",
+      "sha256": "27033c551c22b67fa2e468560e5f8ab0e4b5dbe32a94ffa00288682249c7301c"
+    },
+    {
+      "path": "tests/roundtable.test.mjs",
+      "sha256": "cf907eeb4fc800d6c3c90352c8f16fb34ee3a16660a276a6408ccaf1c515450e"
     },
     {
       "path": "tests/saved-decisions.test.mjs",

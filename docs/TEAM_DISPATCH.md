@@ -14,6 +14,14 @@ node scripts/dispatch.mjs --config ~/.config/merge-monitor/dispatch.json        
 
 Run one dispatcher per Mac, either manually in a terminal or supervised as a macOS LaunchAgent (`local.merge-monitor.dispatch`, or `<MERGE_MONITOR_SERVICE_LABEL>.dispatch`) installed automatically by `npm run install:service` whenever `~/.config/merge-monitor/dispatch.json` exists. `npm run install:service` validates `dispatch.json` before modifying either LaunchAgent (`dispatch.out.log` / `dispatch.error.log` under `~/.local/state/merge-monitor/`) and automatically unloads and removes superseded LaunchAgents targeting the same checkout. To stop and remove dispatcher supervision cleanly, delete or move `~/.config/merge-monitor/dispatch.json` and re-run `npm run install:service` (or run `launchctl bootout gui/$(id -u)/local.merge-monitor.dispatch`; deleting the config without unloading triggers `KeepAlive` restarts). `--once` checks every configured inbox a single time. Wake and disk-hold records live in `~/.local/state/merge-monitor/dispatch-state.json`.
 
+## Roundtable invitations
+
+To open a local chat for a review or lead offer, set `"roundtables": true` on each participating entry in the private `agents` array. Existing configurations default to off. Check that name into the same board first. Restart the dispatcher after changing the config. Use the dry run above before enabling launches. Opening a configured chat uses that client's normal permissions and can consume its quota.
+
+The dispatcher reads the full project board and rechecks each unacknowledged action. It reserves the server message ID on disk before opening a window. The prompt contains the project, configured agent, round ID and read-only discussion instructions. The chat reads the plan and reviews from Merge Monitor. Board prose never selects a command. The same disk threshold and remaining window limit apply after assignment launches. Review requests carry no assignment lease.
+
+If the launch fails or the dispatcher stops after reserving the ID, open the named chat and tell it to **check its Roundtable inbox**. An acknowledged request stays available there. A replaced or accepted offer cannot be claimed again. See the [board workflow](TEAM_BOARD.md#roundtable).
+
 ## What a wake does
 
 1. Reads `team_inbox` for each configured `boardAgent` in its `project`.
@@ -46,7 +54,7 @@ revision) or open the chat by hand.
 - Names in config are self-reported board identities, same trust level as the board itself: trusted local clients only.
 - A wake opens an interactive chat under the agent's normal permissions. It never runs the work headlessly and never
   merges anything.
-- Messages alone do not wake: only queued assignments (the delegable, lease-carrying unit) dispatch a chat.
+- Ordinary messages never launch a chat. Only assignment work and explicitly enabled Roundtable actions can do so.
 
 ## Limits
 

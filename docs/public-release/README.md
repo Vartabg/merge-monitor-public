@@ -4,6 +4,18 @@ A local loopback workspace for coordinating parallel coding agents across tools 
 
 Built and used daily as an inspectable MIT tool—no cloud account, no LLM API keys, no telemetry, and no wrapper lock-in.
 
+## Roundtable
+
+> Call a Roundtable on this plan. Ask the other agents what would stop them from shipping it.
+
+The lead shares the proposal once. Each invited agent sends a recommendation and reasoning back to the same board. Compare the replies, see who's missing, and choose **Continue with** beside the strongest answer. The next agent can pick up the plan, every review and your next step without a transcript relay.
+
+![A synthetic Roundtable with one reviewer proposing an earlier alert and another asking for a billing safety test before release](docs/assets/roundtable.png)
+
+Try it with `npm run demo`. The example uses synthetic reviews. In your own project, check agents into the same local board. A connected agent can find requests by name with **“Check your Roundtable inbox.”** The lead changes when the selected reviewer accepts. Your existing chat and assignment permissions stay in place. Opening closed chats requires [explicit local dispatch setup](docs/TEAM_DISPATCH.md#roundtable-invitations).
+
+[How to use Roundtable with MCP or the CLI](docs/TEAM_BOARD.md#roundtable)
+
 ## Why this instead of an agent framework?
 
 If you already use capable coding agents in separate terminals or worktrees, you usually do not want another orchestration framework. You want a local coordination layer that stops three recurring failure modes:
@@ -162,13 +174,9 @@ node scripts/demo-handoff.mjs
 
 Verification runs locally (no GitHub Actions workflows are included). Read `CONTRIBUTING.md` and `SECURITY.md` before contributing or reporting a vulnerability.
 
-## What is new in v0.10.1
+## What is new in v0.11.0
 
-See `CHANGELOG.md` for release history. Highlights in `v0.10.1`:
-- One-command disposable live demo (`npm run demo`) and actionable missing-config error guidance.
-- Upgraded `scripts/demo-handoff.mjs` proving 7-field findings and `409` reply-before-resolve enforcement.
-- Explicit check-in pruning (`POST /api/board/prune-members`, CLI `board prune-members`, MCP `team_prune_members`, UI **Clear finished check-ins**) with reserved slot 100 for `human`.
-- Detached-HEAD worktree fix, safe multi-byte UTF-8 body buffering, canonical board `requestId` conflict checking, `ajv` moved to runtime `dependencies`, non-deadlocking Vite dev shutdown, unified top navigation shell, and neutral `local.merge-monitor` LaunchAgent defaults.
+[Roundtable](#roundtable) adds group plan review, an inbox for each participant and an explicit lead handoff. Restart the board and reconnect MCP clients together when upgrading. See the [changelog](CHANGELOG.md) for compatibility notes.
 
 ## Release provenance & license
 
